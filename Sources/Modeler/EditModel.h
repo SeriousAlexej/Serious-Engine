@@ -151,7 +151,6 @@ public:
   std::vector<std::unique_ptr<CAttachedSound>> edm_aasAttachedSounds;// array of attached sounds
   CThumbnailSettings edm_tsThumbnailSettings;     // remembered parameters for taking thumbnail
   std::vector<std::unique_ptr<CTextureDataInfo>> edm_WorkingSkins; // list of file names and texture data objects
-  INDEX edm_Action;                               // type of last mapping change action (used by undo/redo)
   CTFileName edm_fnSpecularTexture;               // names of textures saved in ini file
   CTFileName edm_fnReflectionTexture;
   CTFileName edm_fnBumpTexture;
