@@ -5293,7 +5293,6 @@ void CWorldEditorView::OnMouseMove(UINT nFlags, CPoint point)
              (m_iaInputAction == IA_MOVING_ENTITY_SELECTION_ALONG_AXIS) ||
              (m_iaInputAction == IA_ROTATING_ENTITY_SELECTION_AROUND_AXIS))
     {
-      ASSERT( pDoc->m_aSelectedEntityPlacements.Count()==pDoc->m_selEntitySelection.Count());
       if( static_cast<INDEX>(pDoc->m_aSelectedEntityPlacements.size())!=pDoc->m_selEntitySelection.Count()) return;
       // if there is no anchored entity in selection or if moving of
       // anchored entities is allowed
