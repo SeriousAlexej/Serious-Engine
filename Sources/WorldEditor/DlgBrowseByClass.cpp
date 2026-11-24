@@ -1246,7 +1246,8 @@ void CDlgBrowseByClass::OnDisplayImportants()
 
 void CDlgBrowseByClass::OnEnChangeEditFilterentity()
 {
-  UpdateData(TRUE);
+  GetDlgItemText(IDC_EDIT_FILTERENTITY, m_filter_string);
+  m_filter_string_qstring = QString::fromWCharArray(m_filter_string);
   if (m_filter_timer != 0)
   {
     m_filter_timer = 0;
