@@ -487,7 +487,9 @@ void CDlgPgInfoAttachingPlacement::OnRemoveAttachingPlacement()
 
   pDoc->ClearAttachments();
 
-  pDoc->m_emEditModel.edm_aamAttachedModels.erase(pDoc->m_emEditModel.edm_aamAttachedModels.begin() + m_iActivePlacement);
+  auto &amModels = pDoc->m_emEditModel.edm_aamAttachedModels;
+  amModels[ m_iActivePlacement].swap(amModels.back());
+  amModels.pop_back();
   pMD->md_aampAttachedPosition.Delete( *pampModelPosition);
 
   pDoc->SetupAttachments();
@@ -513,7 +515,6 @@ void CDlgPgInfoAttachingPlacement::FillAttachmentModelAnimationCombo()
   if( pDoc == NULL) return;
   m_comboAttachmentModelAnimation.ResetContent();
 
-  ASSERT( m_iActivePlacement < pDoc->m_emEditModel.edm_aamAttachedModels.Count());
   // obtain info about active attached model
   CAttachedModel *pamAttachedModel = pDoc->m_emEditModel.edm_aamAttachedModels[ m_iActivePlacement].get();
 
