@@ -5099,7 +5099,7 @@ void ExportLayer_t(CWorldEditorDoc *pDoc, CEntityPtr en, ExportType etExportType
           continue;
         }
         CTextureDataPtr ptad = bpo.bpo_abptTextures[0].bpt_toTexture.GetData();
-        CAnimDataPtr pad = (*ptad).CAnimData::C_Handle();
+        CAnimDataPtr pad = ptad ? CAnimDataPtr((*ptad).CAnimData::C_Handle()) : CAnimDataPtr();
         UBYTE ubMaterial = bpo.bpo_bppProperties.bpp_ubSurfaceType;
         BOOL bFound = FALSE;
         for(INDEX iSurf=0; iSurf<static_cast<INDEX>(cbpoSurfaces.size()); iSurf++) {
