@@ -25,6 +25,7 @@ with this program; if not, write to the Free Software Foundation, Inc.,
 #include <functional>
 
 #include <QString>
+#include <unordered_map>
 
 /////////////////////////////////////////////////////////////////////////////
 // CDlgBrowseByClass dialog
@@ -99,10 +100,11 @@ private:
   //}}AFX_MSG
   DECLARE_MESSAGE_MAP()
 
-  bool _EntityMatchesStringFilter(CEntityPtr entity) const;
+  bool _EntityMatchesStringFilter(CEntityPtr entity);
 
 private:
   UINT_PTR m_filter_timer = 0;
+  std::unordered_map<const CDLLEntityClass_*, QString> m_class_names_cache;
 };
 
 //{{AFX_INSERT_LOCATION}}

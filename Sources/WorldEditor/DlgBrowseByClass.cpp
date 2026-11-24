@@ -19,8 +19,6 @@ with this program; if not, write to the Free Software Foundation, Inc.,
 #include "stdafx.h"
 #include "DlgBrowseByClass.h"
 
-#include <unordered_map>
-
 #ifdef _DEBUG
 #undef new
 #define new DEBUG_NEW
@@ -1267,7 +1265,7 @@ void CDlgBrowseByClass::OnTimer(UINT eventID)
   CDialog::OnTimer(eventID);
 }
 
-bool CDlgBrowseByClass::_EntityMatchesStringFilter(CEntityPtr entity) const
+bool CDlgBrowseByClass::_EntityMatchesStringFilter(CEntityPtr entity)
 {
   if (m_filter_string_qstring.isEmpty())
     return true;
@@ -1280,12 +1278,11 @@ bool CDlgBrowseByClass::_EntityMatchesStringFilter(CEntityPtr entity) const
   if (entity_description.contains(m_filter_string_qstring, Qt::CaseInsensitive))
     return true;
 
-  static std::unordered_map<const CDLLEntityClass_*, QString> class_names_cache;
-  auto class_name_it = class_names_cache.find(entity->en_pecClass->ec_pdecDLLClass);
-  if (class_name_it == class_names_cache.end())
-    class_name_it = class_names_cache.emplace(
-      entity->en_pecClass->ec_pdecDLLClass,
-      QString::fromLocal8Bit(entity->en_pecClass->ec_pdecDLLClass->dec_strName)).first;
-  const auto& entity_class = class_name_it->second;
-  return entity_class.contains(m_filter_string_qstring, Qt::CaseInsensitive);
+  CDLLEntityClassPtr pdecDLLClass = entity->en_pecClass->ec_pdecDLLClass;
+  auto class_name_it = m_class_names_cache.find(pdecDLLClass.get_handle());
+  if (class_name_it == m_class_names_cache.end())
+    class_name_it = m_class_names_cache.emplace(
+      pdecDLLClass.get_handle(),
+      QString::fromLocal8Bit(pdecDLLClass->dec_strName)).first;
+  return class_name_it->second.contains(m_filter_string_qstring, Qt::CaseInsensitive);
 }
