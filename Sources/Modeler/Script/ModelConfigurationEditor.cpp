@@ -221,7 +221,7 @@ void ModelConfigurationEditor::_FillSkelAnimFile()
 
 void ModelConfigurationEditor::_FillSkelBones()
 {
-  const auto& currAnim = m_script.m_animations[mp_ui->listAnims->currentRow()];
+  auto& currAnim = m_script.m_animations[mp_ui->listAnims->currentRow()];
   QSignalBlocker block(mp_ui->comboRelativeOriginBone);
   mp_ui->comboRelativeOriginBone->clear();
   if (currAnim.m_type != ModelScript::Animation::Type::Skeletal)
@@ -233,7 +233,12 @@ void ModelConfigurationEditor::_FillSkelBones()
   for (const auto& [bone_name, bone] : skeleton.m_bones)
     mp_ui->comboRelativeOriginBone->addItem(QString::fromStdString(bone_name));
   if (currAnim.m_optOriginBone.has_value())
-    mp_ui->comboRelativeOriginBone->setCurrentIndex(mp_ui->comboRelativeOriginBone->findText(QString::fromStdString(*currAnim.m_optOriginBone)));
+  {
+    const int iBoneIndex = mp_ui->comboRelativeOriginBone->findText(QString::fromStdString(*currAnim.m_optOriginBone));
+    if (iBoneIndex == -1)
+      currAnim.m_optOriginBone.reset();
+    mp_ui->comboRelativeOriginBone->setCurrentIndex(iBoneIndex == -1 ? 0 : iBoneIndex);
+  }
   else
     mp_ui->comboRelativeOriginBone->setCurrentIndex(0);
 }
