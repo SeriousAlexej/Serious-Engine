@@ -206,7 +206,6 @@ END_MESSAGE_MAP()
 CWorldEditorDoc::CWorldEditorDoc()
 {
   m_iCurrentTerrainUndo=-1;
-  m_ptrSelectedTerrain;
   m_slDisplaceTexTime=0;
   m_bAskedToCheckOut = FALSE;
   m_pCutLineView = NULL;
@@ -224,7 +223,6 @@ CWorldEditorDoc::CWorldEditorDoc()
   m_bAutoSnap = TRUE;
   m_bPrimitiveMode = FALSE;
   m_pwoSecondLayer = NULL;
-  m_penPrimitive;
   m_bOrientationIcons=AfxGetApp()->GetProfileInt( L"World editor", L"Orientation icons", FALSE);
   m_bBrowseEntitiesMode = FALSE;
   m_bReadOnly = FALSE;
