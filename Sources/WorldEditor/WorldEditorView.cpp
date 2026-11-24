@@ -13650,7 +13650,7 @@ BOOL CWorldEditorView::SaveAutoTexture(FLOATaabbox3D boxBrush, CTFileName &fnTex
       II.SaveTGA_t( fnPretenderTexture);
       fnTex=fnPretenderTexture.NoExt()+".tex";
       // create temporary texture
-      CreateTexture_t( fnPretenderTexture, fnTex,
+      _EngineGUI.CreateTexture_t( fnPretenderTexture, fnTex,
                        dlg.m_pixWidth, MAX_MEX_LOG2+1, FALSE);
       _EngineGUI.CreateTexture( fnTex);
     } // if failed
