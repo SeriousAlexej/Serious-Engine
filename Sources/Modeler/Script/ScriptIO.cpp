@@ -211,7 +211,7 @@ ModelScript ReadFromFile(const CTFileName& filename)
       else if (StartsWith(line, "INTERPOLATION "))
       {
         auto& anim = script.m_animations.back();
-        const std::string interp_line(line.begin() + strlen("INTERPOLATION "), line.end());
+        const std::string interp_line = Trim({ line.begin() + strlen("INTERPOLATION "), line.end() });
         if (interp_line == "Linear")
           anim.m_interpolation = BlenderFCurve::InterpolationMode::Linear;
         else if (interp_line == "Bezier")
