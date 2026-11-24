@@ -742,7 +742,12 @@ void CDlgBrowseByClass::AdjustSize()
   auto* filter_label = GetDlgItem(IDC_FILTER_LABEL);
   TEXTMETRIC text_metric;
   ZeroMemory(&text_metric, sizeof(TEXTMETRIC));
-  GetTextMetrics(filter_label->GetDC()->GetSafeHdc(), &text_metric);
+  CDC* pFilterLabelDC = filter_label->GetDC();
+  if (pFilterLabelDC != nullptr)
+  {
+    GetTextMetrics(pFilterLabelDC->GetSafeHdc(), &text_metric);
+    filter_label->ReleaseDC(pFilterLabelDC);
+  }
   const int filter_label_width = min(INDEX(text_metric.tmMaxCharWidth * strlen("Filter:")), pixw / 3);
   filter_label->MoveWindow(pixx + pixw * 1, rect.top, filter_label_width, text_metric.tmHeight);
   GetDlgItem(IDC_EDIT_FILTERENTITY)->MoveWindow(pixx + pixw * 1 + filter_label_width + 8, rect.top, pixw - filter_label_width - 16, text_metric.tmHeight);
