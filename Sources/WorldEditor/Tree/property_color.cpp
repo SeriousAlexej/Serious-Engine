@@ -87,7 +87,7 @@ public:
   COLOR CacheColor(const QColorDialog& color_dialog)
   {
     const auto col = color_dialog.selectedColor();
-    m_hue = col.hue();
+    m_hue = static_cast<int>(col.hsvHue());
     m_sat = col.saturation();
     m_val = col.value();
     m_alp = col.alpha();
