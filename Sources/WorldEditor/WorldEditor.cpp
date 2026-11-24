@@ -2557,7 +2557,7 @@ void CWorldEditorApp::OnConvertWorlds()
   if( bConvertError) {
     fsErrorFile.PutLine_t( "DONE.");
     fsErrorFile.Close();
-    WarningMessage( "There were some errors in conversion. They are listed in file:\n %s", fnErrorFile);
+    WarningMessage( "There were some errors in conversion. They are listed in file:\n %s", static_cast<const char*>(fnErrorFile));
   }
 }
 
