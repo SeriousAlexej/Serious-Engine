@@ -226,12 +226,12 @@ void CPropertyComboBar::DoDataExchange(CDataExchange* pDX)
       SET_SPAWN_FLAG( SPF_SINGLEPLAYER, m_EditSingleSpawn);
       SET_SPAWN_FLAG( SPF_DEATHMATCH, m_EditDeathMatchSpawn);
       SET_SPAWN_FLAG( SPF_COOPERATIVE, m_EditCooperativeSpawn);
-      SET_SPAWN_FLAG( SPF_COOPERATIVE<<1, m_EditGameMode_1);
-      SET_SPAWN_FLAG( SPF_COOPERATIVE<<2, m_EditGameMode_2);
-      SET_SPAWN_FLAG( SPF_COOPERATIVE<<3, m_EditGameMode_3);
-      SET_SPAWN_FLAG( SPF_COOPERATIVE<<4, m_EditGameMode_4);
-      SET_SPAWN_FLAG( SPF_COOPERATIVE<<5, m_EditGameMode_5);
-      SET_SPAWN_FLAG( SPF_COOPERATIVE<<6, m_EditGameMode_6);
+      SET_SPAWN_FLAG( SPF_FLYOVER, m_EditGameMode_1);
+      SET_SPAWN_FLAG( SPF_FLYOVER<<1, m_EditGameMode_2);
+      SET_SPAWN_FLAG( SPF_FLYOVER<<2, m_EditGameMode_3);
+      SET_SPAWN_FLAG( SPF_FLYOVER<<3, m_EditGameMode_4);
+      SET_SPAWN_FLAG( SPF_FLYOVER<<4, m_EditGameMode_5);
+      SET_SPAWN_FLAG( SPF_FLYOVER<<5, m_EditGameMode_6);
     }
   }
   
@@ -571,12 +571,12 @@ void CPropertyComboBar::DoDataExchange(CDataExchange* pDX)
           GET_SPAWN_MASKS( SPF_SINGLEPLAYER, m_EditSingleSpawn);
           GET_SPAWN_MASKS( SPF_DEATHMATCH, m_EditDeathMatchSpawn);
           GET_SPAWN_MASKS( SPF_COOPERATIVE, m_EditCooperativeSpawn);
-          GET_SPAWN_MASKS( SPF_COOPERATIVE<<1, m_EditGameMode_1);
-          GET_SPAWN_MASKS( SPF_COOPERATIVE<<2, m_EditGameMode_2);
-          GET_SPAWN_MASKS( SPF_COOPERATIVE<<3, m_EditGameMode_3);
-          GET_SPAWN_MASKS( SPF_COOPERATIVE<<4, m_EditGameMode_4);
-          GET_SPAWN_MASKS( SPF_COOPERATIVE<<5, m_EditGameMode_5);
-          GET_SPAWN_MASKS( SPF_COOPERATIVE<<6, m_EditGameMode_6);
+          GET_SPAWN_MASKS( SPF_FLYOVER, m_EditGameMode_1);
+          GET_SPAWN_MASKS( SPF_FLYOVER<<1, m_EditGameMode_2);
+          GET_SPAWN_MASKS( SPF_FLYOVER<<2, m_EditGameMode_3);
+          GET_SPAWN_MASKS( SPF_FLYOVER<<3, m_EditGameMode_4);
+          GET_SPAWN_MASKS( SPF_FLYOVER<<4, m_EditGameMode_5);
+          GET_SPAWN_MASKS( SPF_FLYOVER<<5, m_EditGameMode_6);
 
           // for each of the selected entities set spawn flags
           for (CEntity_* iten_ : pDoc->m_selEntitySelection)
