@@ -134,7 +134,7 @@ BOOL CDlgPgInfoAttachingPlacement::OnInitDialog()
 {
   BOOL res = CPropertyPage::OnInitDialog();
   EnableToolTips(TRUE);
-  HICON boneIcon = static_cast<HICON>(::LoadImage(theApp.m_hInstance, MAKEINTRESOURCE(IDI_BONE), IMAGE_ICON, 16, 16, LR_DEFAULTCOLOR));
+  HICON boneIcon = static_cast<HICON>(::LoadImage(theApp.m_hInstance, MAKEINTRESOURCE(IDI_BONE), IMAGE_ICON, 16, 16, LR_SHARED));
   if (boneIcon)
   {
     auto* p_pickBoneButton = static_cast<CButton*>(GetDlgItem(IDC_PICK_ATTACHMENT_BONE));
