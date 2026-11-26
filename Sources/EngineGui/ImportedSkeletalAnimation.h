@@ -25,6 +25,7 @@ with this program; if not, write to the Free Software Foundation, Inc.,
 #include <string>
 
 struct aiAnimation;
+struct aiScene;
 
 struct ENGINEGUI_API ImportedSkeletalAnimation
 {
@@ -47,7 +48,7 @@ public:
   ImportedSkeleton m_defaultPose;
 
 private:
-  void BakeFrames(const aiAnimation& anim, const BlenderFCurve::InterpolationMode interpolation);
+  void BakeFrames(const aiScene& scene, const aiAnimation& anim, const BlenderFCurve::InterpolationMode interpolation);
 };
 
 #endif
