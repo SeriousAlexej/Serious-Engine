@@ -702,7 +702,7 @@ void nurb_handle_smooth_curve(TAnimCurve& curve)
   int start = search_base, count = 1;
 
   for (int i = 1, j = start + 1; i < static_cast<int>(curve.size()); i++, j++) {
-    if (!curve[j].final) {
+    if (curve[j].final) {
       bezier_handle_calc_smooth_curve(curve, start, count + 1);
       start = j;
       count = 1;
