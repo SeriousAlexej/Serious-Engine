@@ -353,24 +353,27 @@ void ImportedMesh::ApplySkinning(const ImportedSkeleton& animSkeleton, const FLO
   for (size_t v = 0; v < m_vertices.size(); ++v)
   {
     const auto& weights = m_verticeWeights[v];
-    if (weights.empty())
-      continue;
     auto& vtx3D = m_vertices[v];
     auto vtxUnTransformed = FLOAT3D(-vtx3D(1), vtx3D(2), -vtx3D(3)) * inverseMeshTransform;
     const FLOAT4D vertex(vtxUnTransformed(1), vtxUnTransformed(2), vtxUnTransformed(3), 1.0f);
     FLOAT4D result(0, 0, 0, 0);
 
-    for (const auto& weight : weights)
+    if (weights.empty())
+      result = vertex;
+    else
     {
-      const auto& weightBone = m_weightBones.at(weight.first);
-      FLOATmatrix4D animBoneTransform;
-      const auto& animBoneIt = animSkeleton.m_bones.find(weightBone.m_name);
-      if (animBoneIt != animSkeleton.m_bones.end())
-        animBoneTransform = transformCache.GetAbsoluteTransform(animBoneIt->second);
-      else
-        animBoneTransform.Diagonal(1.0f);
-      const FLOATmatrix4D transform = animBoneTransform * weightBone.m_offset;
-      result += (vertex * transform) * weight.second;
+      for (const auto& weight : weights)
+      {
+        const auto& weightBone = m_weightBones.at(weight.first);
+        FLOATmatrix4D animBoneTransform;
+        const auto& animBoneIt = animSkeleton.m_bones.find(weightBone.m_name);
+        if (animBoneIt != animSkeleton.m_bones.end())
+          animBoneTransform = transformCache.GetAbsoluteTransform(animBoneIt->second);
+        else
+          animBoneTransform.Diagonal(1.0f);
+        const FLOATmatrix4D transform = animBoneTransform * weightBone.m_offset;
+        result += (vertex * transform) * weight.second;
+      }
     }
 
     if (originBone.has_value())
