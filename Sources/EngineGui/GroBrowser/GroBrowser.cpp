@@ -156,7 +156,7 @@ GroBrowser::~GroBrowser()
     mp_cache_builder->disconnect(this);
     mp_cache_builder->requestInterruption();
     mp_cache_builder->wait();
-    mp_root_node.release();
+    mp_root_node.reset();
   }
 }
 
