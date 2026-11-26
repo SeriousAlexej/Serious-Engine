@@ -39,13 +39,17 @@ namespace
     if (scene.mNumAnimations == 1 && (strlen(scene.mAnimations[0]->mName.C_Str()) == 0 || animName.empty()))
       return scene.mAnimations[0];
 
+    std::string wantedName(animName);
+    std::transform(wantedName.begin(), wantedName.end(), wantedName.begin(),
+      [](unsigned char c) { return std::toupper(c); });
+
     for (size_t animIndex = 0; animIndex < scene.mNumAnimations; ++animIndex)
     {
       auto& anim = *scene.mAnimations[animIndex];
       std::string currAnimName(anim.mName.C_Str());
       std::transform(currAnimName.begin(), currAnimName.end(), currAnimName.begin(),
         [](unsigned char c) { return std::toupper(c); });
-      if (currAnimName == animName)
+      if (currAnimName == wantedName)
         return &anim;
     }
 
