@@ -42,15 +42,16 @@ CDynamicContainer_CEntity dcEntities;
 #define COLUMN_DESCRIPTION 2
 #define COLUMN_SECTOR_NAME 3
 #define COLUMN_INDEX 4
-#define COLUMN_SPAWN_FLAGS 5
-#define COLUMN_DISTANCE 6
-#define COLUMN_X 7
-#define COLUMN_Y 8
-#define COLUMN_Z 9
-#define COLUMN_H 10 
-#define COLUMN_P 11
-#define COLUMN_B 12
-#define COLUMN_PROPERTY_START 13
+#define COLUMN_ID 5
+#define COLUMN_SPAWN_FLAGS 6
+#define COLUMN_DISTANCE 7
+#define COLUMN_X 8
+#define COLUMN_Y 9
+#define COLUMN_Z 10
+#define COLUMN_H 11 
+#define COLUMN_P 12
+#define COLUMN_B 13
+#define COLUMN_PROPERTY_START 14
 
 static constexpr UINT_PTR g_filter_timer_id = 42;
 
@@ -269,6 +270,12 @@ CTString GetItemValue(CEntity_ *pen_, INDEX iColumn, INDEX &iFormat)
     {
       strResult=pbsc->bsc_strName;
     }
+    break;
+  }
+  case COLUMN_ID:
+  {
+    strResult.PrintF("%d", pen->en_ulID);
+    iFormat=PDF_INDEX;
     break;
   }
   case COLUMN_X:
@@ -521,6 +528,7 @@ END_MESSAGE_MAP()
 // CDlgBrowseByClass message handlers
 
 #define INDEX_PERCENTAGE 4
+#define ID_PERCENTAGE 4
 #define CLASS_PERCENTAGE 12
 #define NAME_PERCENTAGE 16
 #define DESCRIPTION_PERCENTAGE 16
@@ -658,6 +666,7 @@ void CDlgBrowseByClass::InitializeListColumns(void)
   PIX pixDescription      = rectListControl.Width()*DESCRIPTION_PERCENTAGE/100;
   PIX pixSectorName       = rectListControl.Width()*SECTOR_NAME_PERCENTAGE/100;
   PIX pixEntityIndex      = rectListControl.Width()*INDEX_PERCENTAGE/100;
+  PIX pixEntityID         = rectListControl.Width()*ID_PERCENTAGE/100;
   PIX pixSpawnFlags       = rectListControl.Width()*FLAGS_PERCENTAGE/100;
   PIX pixDistance         = rectListControl.Width()*DISTANCE_PERCENTAGE/100;
   m_listEntities.InsertColumn( COLUMN_CLASS, L"Class", LVCFMT_LEFT, pixEntityClassName);
@@ -665,10 +674,11 @@ void CDlgBrowseByClass::InitializeListColumns(void)
   m_listEntities.InsertColumn( COLUMN_DESCRIPTION, L"Description", LVCFMT_LEFT, pixDescription);
   m_listEntities.InsertColumn( COLUMN_SECTOR_NAME, L"Sector name", LVCFMT_LEFT, pixSectorName);
   m_listEntities.InsertColumn( COLUMN_INDEX, L"No", LVCFMT_LEFT, pixEntityIndex);
+  m_listEntities.InsertColumn( COLUMN_ID, L"ID", LVCFMT_LEFT, pixEntityID);
   m_listEntities.InsertColumn( COLUMN_SPAWN_FLAGS, L"Spawn Flags", LVCFMT_LEFT, pixSpawnFlags);
   m_listEntities.InsertColumn( COLUMN_DISTANCE, L"Distance", LVCFMT_LEFT, pixDistance);
   PIX pixPlacement = (rectListControl.Width()-
-    (pixEntityIndex+pixEntityClassName+pixInstanceName+
+    (pixEntityIndex+pixEntityID+pixEntityClassName+pixInstanceName+
     pixDescription+pixSectorName+pixSpawnFlags+pixDistance))/6;
   m_listEntities.InsertColumn( COLUMN_X, L"X", LVCFMT_LEFT, pixPlacement);
   m_listEntities.InsertColumn( COLUMN_Y, L"Y", LVCFMT_LEFT, pixPlacement);
@@ -1276,6 +1286,9 @@ bool CDlgBrowseByClass::_EntityMatchesStringFilter(CEntityPtr entity)
 
   const QString entity_description = QString::fromLocal8Bit(static_cast<const char*>(entity->GetDescription()));
   if (entity_description.contains(m_filter_string_qstring, Qt::CaseInsensitive))
+    return true;
+
+  if (QString::number(entity->en_ulID).contains(m_filter_string_qstring))
     return true;
 
   CDLLEntityClassPtr pdecDLLClass = entity->en_pecClass->ec_pdecDLLClass;
