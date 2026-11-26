@@ -490,6 +490,8 @@ void GroBrowser::_UpdatePreview()
       }
       catch (const char*)
       {
+        if (textureData)
+          _pTextureStock_Release(*textureData);
         textureData.Reset();
       }
 
