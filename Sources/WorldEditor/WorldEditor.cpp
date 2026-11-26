@@ -3095,7 +3095,7 @@ void FindEmptyBrushes( void)
             if( itbm->bm_abscSectors.Count() == 0)
             {
               CPrintF("Found brush named %s, without sectors in mip %d at coordinates: (%g, %g, %g)\n",
-                iten->GetName(), iMip, vPos(1), vPos(2), vPos(3));
+                static_cast<const char*>(iten->GetName()), iMip, vPos(1), vPos(2), vPos(3));
             }
             iMip++;
           }
@@ -3128,7 +3128,7 @@ void CWorldEditorApp::DisplayHelp(const CTFileName &fnHlk, UINT uCommand, DWORD 
   {
     (void) strError;
     if (fnHlk.FileExt()==".ecl") {
-      WarningMessage("No help available for class: %s", fnHlk.FileName());
+      WarningMessage("No help available for class: %s", static_cast<const char*>(fnHlk.FileName()));
     }
     bHlkFound = FALSE;
   }
