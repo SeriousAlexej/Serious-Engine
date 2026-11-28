@@ -1,4 +1,8 @@
 set(SRC
+  GroBrowser/GroBrowser.cpp
+  GroBrowser/GroBrowser.h
+  GroBrowser/GroBrowser.qrc
+  GroBrowser/GroBrowser.ui
   BlenderFCurve.cpp
   BlenderFCurve.h
   DlgChooseTextureType.cpp
@@ -14,6 +18,7 @@ set(SRC
   EngineGUI.cpp
   EngineGUI.h
   FileRequester.cpp
+  Graphics.rc
   ImportedMesh.cpp
   ImportedMesh.h
   ImportedSkeletalAnimation.cpp
@@ -22,18 +27,13 @@ set(SRC
   ImportedSkeleton.h
   Object3D_IO.cpp
   Object3D_IO.h
+  resource.h
   StdH.cpp
   StdH.h
   TextureMapping_Utils.cpp
   TextureMapping_Utils.h
   WndDisplayTexture.cpp
   WndDisplayTexture.h
-  resource.h
-  Graphics.rc
-  GroBrowser/GroBrowser.cpp
-  GroBrowser/GroBrowser.h
-  GroBrowser/GroBrowser.ui
-  GroBrowser/GroBrowser.qrc
 )
 
 add_library(EngineEX SHARED ${SRC})
