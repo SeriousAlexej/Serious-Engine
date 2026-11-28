@@ -41,3 +41,4 @@ set(CRASHRPT_BUILD_EXTRAS OFF CACHE INTERNAL "")
 add_subdirectory(CrashRpt)
 
 add_subdirectory(EngineGui)
+add_subdirectory(WorldEditor)

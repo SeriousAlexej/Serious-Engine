@@ -26,6 +26,7 @@ with this program; if not, write to the Free Software Foundation, Inc.,
 #include <EngineGui/ImportedMesh.h>
 #include <EngineGui/Object3D_IO.h>
 #include <CrashRpt.h>
+#include "SeriousEngineVersion.h"
 
 #include <QIcon>
 #include <QMessageBox>
