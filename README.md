@@ -149,12 +149,13 @@ To build Serious Editor EX and Serious Modeler EX, you'll need Visual Studio 202
 
 Do not use spaces in the path to the sources.
 
-Configure and build with CMake (out of source):
+Configure, build, and install with CMake (the build tree is kept out of the sources):
 
-    cmake -S Sources -B build -G "Visual Studio 17 2022" -A Win32
-    cmake --build build --config Release
+    cmake -S Sources -B ..\Serious-Engine-C_build -G "Visual Studio 17 2022" -A Win32
+    cmake --build ..\Serious-Engine-C_build --config Release
+    cmake --install ..\Serious-Engine-C_build --prefix ..\Serious-Engine-C_install
 
-The libraries and executables will be put into `\Bin\` (Qt runtime DLLs, the crash reporter and the qtwinmigrate DLL are deployed there as well). Build the Release configuration: the bundled Qt6 submodule only ships release libraries, so Debug does not link. To browse the code in Visual Studio, open the generated `build\SeriousEngineEX.sln` after the configure step.
+`cmake --install` assembles the runtime tree in the prefix you choose: the executables, `EngineEX.dll`, `SeriousEngineCAPI.dll`, `qtwinmigrate.dll`, the crash reporter, and the Qt runtime DLLs and plugins (Qt deployment runs at install time). Build the Release configuration: the bundled Qt6 submodule only ships release libraries, so Debug does not link. To browse the code in Visual Studio, open the generated `..\Serious-Engine-C_build\SeriousEngineEX.sln` after the configure step.
 
 Optional features
 -----------------
@@ -163,11 +164,11 @@ DirectX support is disabled by default. If you need DirectX support you'll have 
 * `/Tools.Win32/Libraries/DX8SDK/Include/..`
 * `/Tools.Win32/Libraries/DX8SDK/Lib/..`
 
-MP3 playback is disabled by default. If you need this feature, you will have to copy amp11lib.dll to the '\Bin\' directory (and '\Bin\Debug\' for MP3 support in debug mode). The amp11lib.dll is distributed with older versions of Serious Sam: The First Encounter.
+MP3 playback is disabled by default. If you need this feature, you will have to copy amp11lib.dll next to the executables in your install directory (the `cmake --install` prefix above). The amp11lib.dll is distributed with older versions of Serious Sam: The First Encounter.
 
 3D Exploration support is disabled in the open source version of Serious Engine 1 due to copyright issues. In case if you need to create new models you will have to either use editing tools from any of the original games, or write your own code for 3D object import/export.
 
-IFeel support is disabled in the open source version of Serious Engine 1 due to copyright issues. In case if you need IFeel support you will have to copy IFC22.dll and ImmWrapper.dll from the original game into the `\Bin\` folder.
+IFeel support is disabled in the open source version of Serious Engine 1 due to copyright issues. In case if you need IFeel support you will have to copy IFC22.dll and ImmWrapper.dll from the original game next to the executables in your install directory.
 
 Running
 -------
@@ -176,9 +177,9 @@ This version of the engine comes with a set of resources (`\SE1_10.GRO`) that al
 
 Run the tools from the repository root (where `SE1_10_AdditionalData.gro` is), for example:
 
-    Bin\SeriousEditorEX.exe
+    ..\Serious-Engine-C_install\SeriousEditorEX.exe
 
-The tools need `Engine.dll` (Serious Sam Classic 1.07) next to them at runtime; copy it from your game installation into `\Bin\`.
+The tools need `Engine.dll` (Serious Sam Classic 1.07) next to them at runtime; copy it from your game installation into the install directory (downloaded release archives ship the same layout under `Bin\`).
 
 Common problems
 ---------------
