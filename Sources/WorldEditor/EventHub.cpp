@@ -15,7 +15,6 @@ with this program; if not, write to the Free Software Foundation, Inc.,
 
 #include "StdAfx.h"
 #include "EventHub.h"
-#include "EventHub.h.moc"
 
 EventHub& EventHub::instance()
 {

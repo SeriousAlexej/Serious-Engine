@@ -15,7 +15,6 @@ with this program; if not, write to the Free Software Foundation, Inc.,
 
 #include "StdAfx.h"
 #include "pointer_widget.h"
-#include "pointer_widget.h.moc"
 #include "EventHub.h"
 
 #include <QIcon>

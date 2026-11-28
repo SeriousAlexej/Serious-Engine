@@ -15,7 +15,6 @@ with this program; if not, write to the Free Software Foundation, Inc.,
 
 #include "StdAfx.h"
 #include "property_tree_model.h"
-#include "property_tree_model.h.moc"
 #include "base_property_tree_item.h"
 #include "properties_entity_root.h"
 #include "ui_property_factory.h"

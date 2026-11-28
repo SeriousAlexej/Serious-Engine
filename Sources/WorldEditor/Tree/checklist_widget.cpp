@@ -15,7 +15,6 @@ with this program; if not, write to the Free Software Foundation, Inc.,
 
 #include "StdAfx.h"
 #include "checklist_widget.h"
-#include "checklist_widget.h.moc"
 
 #include <QLineEdit>
 #include <QStyledItemDelegate>

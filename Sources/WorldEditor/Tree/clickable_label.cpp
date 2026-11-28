@@ -15,7 +15,6 @@ with this program; if not, write to the Free Software Foundation, Inc.,
 
 #include "StdAfx.h"
 #include "clickable_label.h"
-#include "clickable_label.h.moc"
 
 ClickableLabel::ClickableLabel(const QString& text, QWidget* parent)
   : QLabel(text, parent)

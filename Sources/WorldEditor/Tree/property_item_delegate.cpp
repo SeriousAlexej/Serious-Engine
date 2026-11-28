@@ -15,7 +15,6 @@ with this program; if not, write to the Free Software Foundation, Inc.,
 
 #include "StdAfx.h"
 #include "property_item_delegate.h"
-#include "property_item_delegate.h.moc"
 #include "property_tree_model.h"
 
 #include <QTreeView>
