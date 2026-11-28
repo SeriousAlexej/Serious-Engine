@@ -34,6 +34,7 @@ Bin/*
 
 # CMake Build dirs (temp)
 Build/
+build/
 Debug/
 
 # Visual Studio
