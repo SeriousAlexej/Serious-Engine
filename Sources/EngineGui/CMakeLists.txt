@@ -57,8 +57,6 @@ target_compile_definitions(EngineEX PRIVATE
   _AFXDLL UNICODE _UNICODE
   QT_QTWINMIGRATE_IMPORT)
 
-target_compile_options(EngineEX PRIVATE /Zc:__cplusplus)
-
 target_link_options(EngineEX PRIVATE /DEBUG)
 
 target_link_libraries(EngineEX PRIVATE
