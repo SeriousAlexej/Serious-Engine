@@ -185,8 +185,8 @@ set(SRC
   Tree/spinbox_no_trailing.h
   Tree/string_widget.cpp
   Tree/string_widget.h
-  Tree/ui_property_factory.cpp
-  Tree/ui_property_factory.h
+  Tree/property_ui_factory.cpp
+  Tree/property_ui_factory.h
   TriangularisationCombo.cpp
   TriangularisationCombo.h
   Viewers.cpp
@@ -218,18 +218,6 @@ set(SRC
 )
 
 add_executable(SeriousEditorEX WIN32 ${SRC})
-
-# 'ui_property_factory.h' is hand-written (no property_factory.ui exists), but the
-# ui_ prefix makes AUTOUIC look for one; skip the uic scan for every includer.
-set_source_files_properties(
-  Tree/property_aabbox.cpp Tree/property_ammo.cpp Tree/property_angle3d.cpp
-  Tree/property_anim.cpp Tree/property_bool.cpp Tree/property_color.cpp
-  Tree/property_enum.cpp Tree/property_file.cpp Tree/property_flags.cpp
-  Tree/property_float.cpp Tree/property_illumination.cpp Tree/property_index.cpp
-  Tree/property_parent.cpp Tree/property_pointer.cpp Tree/property_spawnflags.cpp
-  Tree/property_string.cpp Tree/property_tree_model.cpp Tree/property_weapons.cpp
-  Tree/ui_property_factory.cpp
-  PROPERTIES SKIP_AUTOUIC TRUE)
 
 # MFC apps enter through WinMain; Qt's qtEntryPoint shim expects main and must not link.
 set_property(TARGET SeriousEditorEX PROPERTY qt_no_entrypoint TRUE)

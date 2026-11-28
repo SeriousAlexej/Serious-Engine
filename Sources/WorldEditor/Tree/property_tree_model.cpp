@@ -17,7 +17,7 @@ with this program; if not, write to the Free Software Foundation, Inc.,
 #include "property_tree_model.h"
 #include "base_property_tree_item.h"
 #include "properties_entity_root.h"
-#include "ui_property_factory.h"
+#include "property_ui_factory.h"
 #include "clickable_label.h"
 
 #include <QTimer>
