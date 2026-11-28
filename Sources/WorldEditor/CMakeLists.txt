@@ -257,24 +257,17 @@ set_target_properties(SeriousEditorEX PROPERTIES
   CXX_STANDARD_REQUIRED ON
   CXX_EXTENSIONS OFF
   DEBUG_POSTFIX "D"
-  RUNTIME_OUTPUT_DIRECTORY_RELEASE "${CMAKE_SOURCE_DIR}/../Bin"
-  RUNTIME_OUTPUT_DIRECTORY_DEBUG "${CMAKE_SOURCE_DIR}/../Bin/Debug"
   PDB_OUTPUT_DIRECTORY_RELEASE "${CMAKE_BINARY_DIR}/pdb/Release"
   PDB_OUTPUT_DIRECTORY_DEBUG "${CMAKE_BINARY_DIR}/pdb/Debug")
 
-add_custom_command(TARGET SeriousEditorEX POST_BUILD
-  COMMAND ${CMAKE_COMMAND} -E copy_if_different
-    $<TARGET_FILE:qtwinmigrate> $<TARGET_FILE:CrashRpt> $<TARGET_FILE:CrashSender>
-    "$<TARGET_FILE_DIR:SeriousEditorEX>"
-  COMMAND ${CMAKE_COMMAND} -E copy_if_different
-    "${CMAKE_SOURCE_DIR}/CrashRpt/lang_files/crashrpt_lang_EN.ini"
-    "$<TARGET_FILE_DIR:SeriousEditorEX>/crashrpt_lang.ini"
-  COMMAND "${WINDEPLOYQT_EXECUTABLE}"
-    --no-translations --no-system-d3d-compiler --no-system-dxc-compiler --no-opengl-sw
-    --skip-plugin-types generic,tls,networkinformation,sqldrivers
-    $<TARGET_FILE:SeriousEditorEX>
-  COMMAND "${WINDEPLOYQT_EXECUTABLE}"
-    --no-translations --no-system-d3d-compiler --no-system-dxc-compiler --no-opengl-sw
-    --skip-plugin-types generic,tls,networkinformation,sqldrivers
-    "$<TARGET_FILE_DIR:SeriousEditorEX>/qtwinmigrate.dll"
-  VERBATIM)
+install(TARGETS SeriousEditorEX RUNTIME DESTINATION .)
+
+# Qt deployment happens at install time, against the exe inside the prefix.
+# qtwinmigrate.dll needs no separate run: its Qt dependencies are a subset of this exe's.
+install(CODE "
+  execute_process(
+    COMMAND \"${WINDEPLOYQT_EXECUTABLE}\"
+      --no-translations --no-system-d3d-compiler --no-system-dxc-compiler --no-opengl-sw
+      --skip-plugin-types generic,tls,networkinformation,sqldrivers
+      \"\${CMAKE_INSTALL_PREFIX}/SeriousEditorEX.exe\"
+    COMMAND_ERROR_IS_FATAL ANY)")
