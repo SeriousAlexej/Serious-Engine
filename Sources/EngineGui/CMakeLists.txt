@@ -32,30 +32,11 @@ set(SRC
   Graphics.rc
   GroBrowser/GroBrowser.cpp
   GroBrowser/GroBrowser.h
+  GroBrowser/GroBrowser.ui
+  GroBrowser/GroBrowser.qrc
 )
 
-set(GRO_BROWSER_MOC "${CMAKE_CURRENT_SOURCE_DIR}/GroBrowser/GroBrowser.h.moc")
-set(GRO_BROWSER_UI "${CMAKE_CURRENT_SOURCE_DIR}/GroBrowser/GroBrowser.ui.h")
-set(GRO_BROWSER_QRC "${CMAKE_CURRENT_SOURCE_DIR}/GroBrowser/GroBrowser.qrc.h")
-
-add_custom_command(OUTPUT "${GRO_BROWSER_MOC}"
-  COMMAND Qt6::moc "${CMAKE_CURRENT_SOURCE_DIR}/GroBrowser/GroBrowser.h" -o "${GRO_BROWSER_MOC}"
-  DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/GroBrowser/GroBrowser.h"
-  VERBATIM)
-add_custom_command(OUTPUT "${GRO_BROWSER_UI}"
-  COMMAND Qt6::uic "${CMAKE_CURRENT_SOURCE_DIR}/GroBrowser/GroBrowser.ui" -o "${GRO_BROWSER_UI}"
-  DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/GroBrowser/GroBrowser.ui"
-  VERBATIM)
-add_custom_command(OUTPUT "${GRO_BROWSER_QRC}"
-  COMMAND Qt6::rcc "${CMAKE_CURRENT_SOURCE_DIR}/GroBrowser/GroBrowser.qrc" -o "${GRO_BROWSER_QRC}"
-  DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/GroBrowser/GroBrowser.qrc"
-  VERBATIM)
-set_source_files_properties(
-  "${GRO_BROWSER_MOC}" "${GRO_BROWSER_UI}" "${GRO_BROWSER_QRC}"
-  PROPERTIES GENERATED TRUE)
-
-add_library(EngineEX SHARED ${SRC}
-  "${GRO_BROWSER_MOC}" "${GRO_BROWSER_UI}" "${GRO_BROWSER_QRC}")
+add_library(EngineEX SHARED ${SRC})
 
 source_group(TREE "${CMAKE_CURRENT_SOURCE_DIR}" FILES ${SRC})
 set_property(TARGET EngineEX PROPERTY FOLDER "EngineEX")
@@ -72,16 +53,11 @@ target_include_directories(EngineEX PRIVATE
   "${CMAKE_SOURCE_DIR}/qtsolutions/qtwinmigrate/src")
 
 target_compile_definitions(EngineEX PRIVATE
-  WIN32 _WINDOWS _USRDLL _WINDLL ENGINEGUI_EXPORTS
+  _WINDLL ENGINEGUI_EXPORTS
   _AFXDLL UNICODE _UNICODE
-  QT_QTWINMIGRATE_IMPORT
-  DIRECT3D_VERSION=0x0800)
+  QT_QTWINMIGRATE_IMPORT)
 
-target_compile_features(EngineEX PRIVATE cxx_std_20)
-
-target_compile_options(EngineEX PRIVATE
-  /Zc:__cplusplus /W3 /wd4996 /wd4333
-  "$<$<CONFIG:Release>:/O2;/Ob1;/Ot;/Oi;/Oy->")
+target_compile_options(EngineEX PRIVATE /Zc:__cplusplus)
 
 target_link_options(EngineEX PRIVATE /DEBUG)
 
@@ -93,6 +69,12 @@ target_link_libraries(EngineEX PRIVATE
   Qt6::Core Qt6::Gui Qt6::Widgets)
 
 set_target_properties(EngineEX PROPERTIES
+  AUTOMOC ON
+  AUTOUIC ON
+  AUTORCC ON
+  CXX_STANDARD 20
+  CXX_STANDARD_REQUIRED ON
+  CXX_EXTENSIONS OFF
   DEBUG_POSTFIX "D"
   RUNTIME_OUTPUT_DIRECTORY_RELEASE "${CMAKE_SOURCE_DIR}/../Bin"
   RUNTIME_OUTPUT_DIRECTORY_DEBUG "${CMAKE_SOURCE_DIR}/../Bin/Debug"

@@ -15,9 +15,7 @@ with this program; if not, write to the Free Software Foundation, Inc.,
 
 #include "stdh.h"
 #include "GroBrowser.h"
-#include "GroBrowser.h.moc"
-#include "GroBrowser.ui.h"
-#include "GroBrowser.qrc.h"
+#include "ui_GroBrowser.h"
 
 #include <SeriousEngineCppAPI/Templates/Stock_CTextureData.h>
 
