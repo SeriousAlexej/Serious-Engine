@@ -29,14 +29,6 @@
 *.out
 *.app
 
-# Output binary dir
-Bin/*
-
-# CMake Build dirs (temp)
-Build/
-build/
-Debug/
-
 # Visual Studio
 *.aps
 *.vs
