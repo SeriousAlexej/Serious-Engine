@@ -42,3 +42,4 @@ add_subdirectory(CrashRpt)
 
 add_subdirectory(EngineGui)
 add_subdirectory(WorldEditor)
+add_subdirectory(Modeler)

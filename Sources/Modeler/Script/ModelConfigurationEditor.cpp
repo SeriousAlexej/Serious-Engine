@@ -16,6 +16,7 @@ with this program; if not, write to the Free Software Foundation, Inc.,
 #include "StdAfx.h"
 #include "ModelConfigurationEditor.h"
 #include "ui_ModelConfigurationEditor.h"
+#include "moc_ModelConfigurationEditor.cpp"
 #include "AnglePicker.h"
 
 #include <EngineGUI/ImportedMesh.h>

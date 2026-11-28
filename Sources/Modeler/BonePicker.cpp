@@ -16,6 +16,7 @@ with this program; if not, write to the Free Software Foundation, Inc.,
 #include "StdAfx.h"
 #include "BonePicker.h"
 #include "ui_BonePicker.h"
+#include "moc_BonePicker.cpp"
 
 BonePicker::BonePicker(const CEditModel::TBoneToTriangle& boneTriangleMapping, QWidget* parent)
   : QDialog(parent)

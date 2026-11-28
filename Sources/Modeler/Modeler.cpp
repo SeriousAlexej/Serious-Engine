@@ -24,6 +24,7 @@ with this program; if not, write to the Free Software Foundation, Inc.,
 #include <SeriousEngineCppAPI/Templates/Stock_CModelData.h>
 #include <SeriousEngineCppAPI/Templates/Stock_CTextureData.h>
 #include <CrashRpt.h>
+#include "SeriousEngineVersion.h"
 
 #include <QIcon>
 #include <QMessageBox>
