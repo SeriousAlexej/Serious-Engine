@@ -20,7 +20,9 @@ set(SERIOUS_ENGINE_VERSION "dev" CACHE STRING
   "Version string baked into the about dialog (AppVeyor build version on CI).")
 configure_file("SeriousEngineVersion.h.in" "${CMAKE_BINARY_DIR}/SeriousEngineVersion.h" @ONLY)
 
-get_filename_component(SERIOUS_ENGINE_WINDEPLOYQT "${Qt6_DIR}/../../../bin/windeployqt.exe" ABSOLUTE)
+get_target_property(QT6_QMAKE_EXECUTABLE Qt6::qmake IMPORTED_LOCATION)
+get_filename_component(QT6_TOOLS_DIR "${QT6_QMAKE_EXECUTABLE}" DIRECTORY)
+find_program(WINDEPLOYQT_EXECUTABLE windeployqt HINTS "${QT6_TOOLS_DIR}" REQUIRED)
 
 set(ASSIMP_BUILD_AMF_IMPORTER OFF CACHE INTERNAL "")
 set(ASSIMP_NO_EXPORT ON CACHE INTERNAL "")

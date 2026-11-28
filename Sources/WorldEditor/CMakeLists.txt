@@ -282,11 +282,11 @@ add_custom_command(TARGET SeriousEditorEX POST_BUILD
   COMMAND ${CMAKE_COMMAND} -E copy_if_different
     "${CMAKE_SOURCE_DIR}/CrashRpt/lang_files/crashrpt_lang_EN.ini"
     "$<TARGET_FILE_DIR:SeriousEditorEX>/crashrpt_lang.ini"
-  COMMAND "${SERIOUS_ENGINE_WINDEPLOYQT}"
+  COMMAND "${WINDEPLOYQT_EXECUTABLE}"
     --no-translations --no-system-d3d-compiler --no-system-dxc-compiler --no-opengl-sw
     --skip-plugin-types generic,tls,networkinformation,sqldrivers
     $<TARGET_FILE:SeriousEditorEX>
-  COMMAND "${SERIOUS_ENGINE_WINDEPLOYQT}"
+  COMMAND "${WINDEPLOYQT_EXECUTABLE}"
     --no-translations --no-system-d3d-compiler --no-system-dxc-compiler --no-opengl-sw
     --skip-plugin-types generic,tls,networkinformation,sqldrivers
     "$<TARGET_FILE_DIR:SeriousEditorEX>/qtwinmigrate.dll"

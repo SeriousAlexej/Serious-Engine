@@ -150,11 +150,11 @@ add_custom_command(TARGET SeriousModelerEX POST_BUILD
   COMMAND ${CMAKE_COMMAND} -E copy_if_different
     $<TARGET_FILE:qtwinmigrate>
     "$<TARGET_FILE_DIR:SeriousModelerEX>"
-  COMMAND "${SERIOUS_ENGINE_WINDEPLOYQT}"
+  COMMAND "${WINDEPLOYQT_EXECUTABLE}"
     --no-translations --no-system-d3d-compiler --no-system-dxc-compiler --no-opengl-sw
     --skip-plugin-types generic,tls,networkinformation,sqldrivers
     $<TARGET_FILE:SeriousModelerEX>
-  COMMAND "${SERIOUS_ENGINE_WINDEPLOYQT}"
+  COMMAND "${WINDEPLOYQT_EXECUTABLE}"
     --no-translations --no-system-d3d-compiler --no-system-dxc-compiler --no-opengl-sw
     --skip-plugin-types generic,tls,networkinformation,sqldrivers
     "$<TARGET_FILE_DIR:SeriousModelerEX>/qtwinmigrate.dll"
