@@ -25,6 +25,7 @@ get_filename_component(QT6_TOOLS_DIR "${QT6_QMAKE_EXECUTABLE}" DIRECTORY)
 find_program(WINDEPLOYQT_EXECUTABLE windeployqt HINTS "${QT6_TOOLS_DIR}" REQUIRED)
 
 set(ASSIMP_BUILD_AMF_IMPORTER OFF CACHE INTERNAL "")
+set(ASSIMP_INSTALL OFF CACHE INTERNAL "")
 set(ASSIMP_NO_EXPORT ON CACHE INTERNAL "")
 set(ASSIMP_BUILD_ASSIMP_TOOLS OFF CACHE INTERNAL "")
 set(ASSIMP_BUILD_TESTS OFF CACHE INTERNAL "")
@@ -45,3 +46,9 @@ add_subdirectory(CrashRpt)
 add_subdirectory(EngineGui)
 add_subdirectory(WorldEditor)
 add_subdirectory(Modeler)
+
+# Third-party runtimes consumed by the installed tools. Neither qtwinmigrate nor CrashRpt
+# ships install() rules, so declaring them here cannot double-install.
+install(TARGETS qtwinmigrate CrashRpt CrashSender RUNTIME DESTINATION .)
+install(FILES "${CMAKE_CURRENT_LIST_DIR}/CrashRpt/lang_files/crashrpt_lang_EN.ini"
+  DESTINATION . RENAME crashrpt_lang.ini)
