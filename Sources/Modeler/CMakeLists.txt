@@ -1,8 +1,19 @@
 set(SRC
+  Script/AnglePicker.cpp
+  Script/AnglePicker.h
+  Script/AnglePicker.ui
+  Script/ModelConfigurationEditor.cpp
+  Script/ModelConfigurationEditor.h
+  Script/ModelConfigurationEditor.ui
+  Script/Script.h
+  Script/ScriptIcons.qrc
+  Script/ScriptIO.cpp
+  Script/ScriptIO.h
   AnimComboBox.cpp
   AnimComboBox.h
   BonePicker.cpp
   BonePicker.h
+  BonePicker.ui
   ChildFrm.cpp
   ChildFrm.h
   ChoosedColorButton.cpp
@@ -65,6 +76,7 @@ set(SRC
   MipMaker.h
   Modeler.cpp
   Modeler.h
+  Modeler.rc
   ModelerDoc.cpp
   ModelerDoc.h
   ModelerView.cpp
@@ -78,13 +90,6 @@ set(SRC
   PatchPaletteButton.cpp
   PatchPaletteButton.h
   resource.h
-  Script/AnglePicker.cpp
-  Script/AnglePicker.h
-  Script/ModelConfigurationEditor.cpp
-  Script/ModelConfigurationEditor.h
-  Script/Script.h
-  Script/ScriptIO.cpp
-  Script/ScriptIO.h
   SkyFloat.cpp
   SkyFloat.h
   StainsComboBox.cpp
@@ -93,11 +98,6 @@ set(SRC
   StdAfx.h
   TextureComboBox.cpp
   TextureComboBox.h
-  Modeler.rc
-  BonePicker.ui
-  Script/AnglePicker.ui
-  Script/ModelConfigurationEditor.ui
-  Script/ScriptIcons.qrc
 )
 
 add_executable(SeriousModelerEX WIN32 ${SRC})
@@ -123,8 +123,7 @@ target_compile_definitions(SeriousModelerEX PRIVATE
   _AFXDLL UNICODE _UNICODE
   QT_QTWINMIGRATE_IMPORT)
 
-target_link_options(SeriousModelerEX PRIVATE
-  /DEBUG "/MAP:${CMAKE_BINARY_DIR}/pdb/$<CONFIG>/SeriousModelerEX.map")
+target_link_options(SeriousModelerEX PRIVATE /DEBUG)
 
 target_link_libraries(SeriousModelerEX PRIVATE
   EngineEX

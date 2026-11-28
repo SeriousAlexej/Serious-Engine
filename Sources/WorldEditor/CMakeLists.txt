@@ -1,4 +1,47 @@
 set(SRC
+  Tree/base_entity_property_tree_item.cpp
+  Tree/base_entity_property_tree_item.h
+  Tree/base_property_tree_item.cpp
+  Tree/base_property_tree_item.h
+  Tree/checklist_widget.cpp
+  Tree/checklist_widget.h
+  Tree/clickable_label.cpp
+  Tree/clickable_label.h
+  Tree/color_widget.cpp
+  Tree/color_widget.h
+  Tree/pointer_widget.cpp
+  Tree/pointer_widget.h
+  Tree/properties_entity_root.cpp
+  Tree/properties_entity_root.h
+  Tree/property_aabbox.cpp
+  Tree/property_ammo.cpp
+  Tree/property_angle3d.cpp
+  Tree/property_anim.cpp
+  Tree/property_bool.cpp
+  Tree/property_color.cpp
+  Tree/property_enum.cpp
+  Tree/property_file.cpp
+  Tree/property_flags.cpp
+  Tree/property_float.cpp
+  Tree/property_illumination.cpp
+  Tree/property_index.cpp
+  Tree/property_item_delegate.cpp
+  Tree/property_item_delegate.h
+  Tree/property_parent.cpp
+  Tree/property_pointer.cpp
+  Tree/property_spawnflags.cpp
+  Tree/property_string.cpp
+  Tree/property_tree_model.cpp
+  Tree/property_tree_model.h
+  Tree/property_ui_factory.cpp
+  Tree/property_ui_factory.h
+  Tree/property_weapons.cpp
+  Tree/spinbox_no_trailing.cpp
+  Tree/spinbox_no_trailing.h
+  Tree/string_widget.cpp
+  Tree/string_widget.h
+  Tree/string_widget.ui
+  Tree/tree_icons.qrc
   ActiveTextureWnd.cpp
   ActiveTextureWnd.h
   Browser.cpp
@@ -136,6 +179,7 @@ set(SRC
   PropertyComboBox.cpp
   PropertyComboBox.h
   resource.h
+  SeriousEngine.natvis
   SkyFloat.cpp
   SkyFloat.h
   StdAfx.cpp
@@ -146,47 +190,6 @@ set(SRC
   TerrainInterface.h
   ToolTipWnd.cpp
   ToolTipWnd.h
-  Tree/base_entity_property_tree_item.cpp
-  Tree/base_entity_property_tree_item.h
-  Tree/base_property_tree_item.cpp
-  Tree/base_property_tree_item.h
-  Tree/checklist_widget.cpp
-  Tree/checklist_widget.h
-  Tree/clickable_label.cpp
-  Tree/clickable_label.h
-  Tree/color_widget.cpp
-  Tree/color_widget.h
-  Tree/pointer_widget.cpp
-  Tree/pointer_widget.h
-  Tree/properties_entity_root.cpp
-  Tree/properties_entity_root.h
-  Tree/property_aabbox.cpp
-  Tree/property_ammo.cpp
-  Tree/property_angle3d.cpp
-  Tree/property_anim.cpp
-  Tree/property_bool.cpp
-  Tree/property_color.cpp
-  Tree/property_enum.cpp
-  Tree/property_file.cpp
-  Tree/property_flags.cpp
-  Tree/property_float.cpp
-  Tree/property_illumination.cpp
-  Tree/property_index.cpp
-  Tree/property_item_delegate.cpp
-  Tree/property_item_delegate.h
-  Tree/property_parent.cpp
-  Tree/property_pointer.cpp
-  Tree/property_spawnflags.cpp
-  Tree/property_string.cpp
-  Tree/property_tree_model.cpp
-  Tree/property_tree_model.h
-  Tree/property_weapons.cpp
-  Tree/spinbox_no_trailing.cpp
-  Tree/spinbox_no_trailing.h
-  Tree/string_widget.cpp
-  Tree/string_widget.h
-  Tree/property_ui_factory.cpp
-  Tree/property_ui_factory.h
   TriangularisationCombo.cpp
   TriangularisationCombo.h
   Viewers.cpp
@@ -207,14 +210,11 @@ set(SRC
   WndTestAnimation.h
   WorldEditor.cpp
   WorldEditor.h
+  WorldEditor.rc
   WorldEditorDoc.cpp
   WorldEditorDoc.h
   WorldEditorView.cpp
   WorldEditorView.h
-  WorldEditor.rc
-  SeriousEngine.natvis
-  Tree/string_widget.ui
-  Tree/tree_icons.qrc
 )
 
 add_executable(SeriousEditorEX WIN32 ${SRC})
@@ -240,8 +240,7 @@ target_compile_definitions(SeriousEditorEX PRIVATE
   _AFXDLL UNICODE _UNICODE
   QT_QTWINMIGRATE_IMPORT)
 
-target_link_options(SeriousEditorEX PRIVATE
-  /DEBUG "/MAP:${CMAKE_BINARY_DIR}/pdb/$<CONFIG>/SeriousEditorEX.map")
+target_link_options(SeriousEditorEX PRIVATE /DEBUG)
 
 target_link_libraries(SeriousEditorEX PRIVATE
   EngineEX
