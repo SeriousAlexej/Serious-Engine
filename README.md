@@ -145,11 +145,16 @@ These have been modified to run correctly under the recent version of Windows. (
 Building
 --------
 
-To build Serious Engine 1, you'll need Visual Studio 2013 or 2015, Professional or Community edition ( https://www.visualstudio.com/post-download-vs?sku=community ).
+To build Serious Editor EX and Serious Modeler EX, you'll need Visual Studio 2022 (Professional or Community edition), CMake on PATH, and all git submodules checked out (`git submodule update --init`).
 
-Do not use spaces in the path to the solution.
+Do not use spaces in the path to the sources.
 
-Once you've installed Visual Studio and (optionally) DirectX8 SDK, you can build the engine solution (`/Sources/All.sln`). Press F7 or Build -> Build solution. The libraries and executables will be put into `\Bin\` directory (or `\Bin\Debug\` if you are using the Debug configuration).
+Configure and build with CMake (out of source):
+
+    cmake -S Sources -B build -G "Visual Studio 17 2022" -A Win32
+    cmake --build build --config Release
+
+The libraries and executables will be put into `\Bin\` (Qt runtime DLLs, the crash reporter and the qtwinmigrate DLL are deployed there as well). Build the Release configuration: the bundled Qt6 submodule only ships release libraries, so Debug does not link. To browse the code in Visual Studio, open the generated `build\SeriousEngineEX.sln` after the configure step.
 
 Optional features
 -----------------
@@ -169,13 +174,11 @@ Running
 
 This version of the engine comes with a set of resources (`\SE1_10.GRO`) that allow you to freely use the engine without any additional resources required. However if you want to open or modify levels from Serious Sam Classic: The First Encounter or The Second Encounter (including most user-made levels), you will have to copy the game's resources (.GRO files) into the engine folder. You can buy the original games on Steam, as a part of a bundle with Serious Sam Revolution ( http://store.steampowered.com/app/227780 )
 
-When running a selected project, make sure its project settings on Debugging is set to the right command:
-* For debug:
-    $(SolutionDir)..\Bin\Debug\$(TargetName).exe`
-* For release:
-    $(SolutionDir)..\Bin\$(TargetName).exe`
-And its working directory:
-    $(SolutionDir)..\
+Run the tools from the repository root (where `SE1_10_AdditionalData.gro` is), for example:
+
+    Bin\SeriousEditorEX.exe
+
+The tools need `Engine.dll` (Serious Sam Classic 1.07) next to them at runtime; copy it from your game installation into `\Bin\`.
 
 Common problems
 ---------------
