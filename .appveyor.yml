@@ -16,19 +16,10 @@ configuration:
 before_build:
   - cd c:\projects\SeriousEngine\
   - git submodule -q update --init
-  - cd Sources
-  - GenerateAssimpSLN.bat
-  - cd c:\projects\SeriousEngine\Sources
-  - GenerateQtWinMigrateSLN.bat
-  - cd c:\projects\SeriousEngine\Sources
-  - GenerateSeriousEngineCppAPI.bat
-  - cd c:\projects\SeriousEngine\Sources
-  - GenerateCrashRptSLN.bat
 
-build:
-  parallel: true
-  project: Sources\All.sln
-  verbosity: normal
+build_script:
+  - cmake -S Sources -B build -G "Visual Studio 17 2022" -A Win32 -DSERIOUS_ENGINE_VERSION=%APPVEYOR_BUILD_VERSION%
+  - cmake --build build --config Release -- /m
 
 after_build:
   - cd c:\projects\SeriousEngine\
@@ -37,9 +28,7 @@ after_build:
   - xcopy /E /I Licenses deploy\Licenses
   - xcopy /I SE1_10_AdditionalData.gro deploy\
   - mkdir deploy_pdb
-  - xcopy /I Sources\EngineGui\Release\EngineEX.pdb deploy_pdb\
-  - xcopy /I Sources\Modeler\Release\SeriousModelerEX.pdb deploy_pdb\
-  - xcopy /I Sources\WorldEditor\Release\SeriousEditorEX.pdb deploy_pdb\
+  - xcopy /I build\pdb\Release\*.pdb deploy_pdb\
 
 artifacts:
   - path: .\deploy
