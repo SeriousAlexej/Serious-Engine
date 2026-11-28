@@ -140,21 +140,17 @@ set_target_properties(SeriousModelerEX PROPERTIES
   CXX_STANDARD_REQUIRED ON
   CXX_EXTENSIONS OFF
   DEBUG_POSTFIX "D"
-  RUNTIME_OUTPUT_DIRECTORY_RELEASE "${CMAKE_SOURCE_DIR}/../Bin"
-  RUNTIME_OUTPUT_DIRECTORY_DEBUG "${CMAKE_SOURCE_DIR}/../Bin/Debug"
   PDB_OUTPUT_DIRECTORY_RELEASE "${CMAKE_BINARY_DIR}/pdb/Release"
   PDB_OUTPUT_DIRECTORY_DEBUG "${CMAKE_BINARY_DIR}/pdb/Debug")
 
-add_custom_command(TARGET SeriousModelerEX POST_BUILD
-  COMMAND ${CMAKE_COMMAND} -E copy_if_different
-    $<TARGET_FILE:qtwinmigrate>
-    "$<TARGET_FILE_DIR:SeriousModelerEX>"
-  COMMAND "${WINDEPLOYQT_EXECUTABLE}"
-    --no-translations --no-system-d3d-compiler --no-system-dxc-compiler --no-opengl-sw
-    --skip-plugin-types generic,tls,networkinformation,sqldrivers
-    $<TARGET_FILE:SeriousModelerEX>
-  COMMAND "${WINDEPLOYQT_EXECUTABLE}"
-    --no-translations --no-system-d3d-compiler --no-system-dxc-compiler --no-opengl-sw
-    --skip-plugin-types generic,tls,networkinformation,sqldrivers
-    "$<TARGET_FILE_DIR:SeriousModelerEX>/qtwinmigrate.dll"
-  VERBATIM)
+install(TARGETS SeriousModelerEX RUNTIME DESTINATION .)
+
+# Qt deployment happens at install time, against the exe inside the prefix.
+# qtwinmigrate.dll needs no separate run: its Qt dependencies are a subset of this exe's.
+install(CODE "
+  execute_process(
+    COMMAND \"${WINDEPLOYQT_EXECUTABLE}\"
+      --no-translations --no-system-d3d-compiler --no-system-dxc-compiler --no-opengl-sw
+      --skip-plugin-types generic,tls,networkinformation,sqldrivers
+      \"\${CMAKE_INSTALL_PREFIX}/SeriousModelerEX.exe\"
+    COMMAND_ERROR_IS_FATAL ANY)")
