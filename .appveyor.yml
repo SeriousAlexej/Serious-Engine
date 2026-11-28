@@ -20,11 +20,10 @@ before_build:
 build_script:
   - cmake -S Sources -B build -G "Visual Studio 17 2022" -A Win32 -DSERIOUS_ENGINE_VERSION=%APPVEYOR_BUILD_VERSION%
   - cmake --build build --config Release --parallel
+  - cmake --install build --prefix deploy\Bin
 
 after_build:
   - cd c:\projects\SeriousEngine\
-  - mkdir deploy
-  - xcopy /E /I Bin deploy\Bin
   - xcopy /E /I Licenses deploy\Licenses
   - xcopy /I SE1_10_AdditionalData.gro deploy\
   - mkdir deploy_pdb
