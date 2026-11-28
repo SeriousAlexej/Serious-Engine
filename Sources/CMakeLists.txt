@@ -34,22 +34,7 @@ set_target_properties(SeriousEngineCAPI PROPERTIES
   IMPORTED_LOCATION "${CMAKE_CURRENT_LIST_DIR}/SeriousEngineCAPI/Release/SeriousEngineCAPI.lib")
 add_library(SeriousEngineCAPI::SeriousEngineCAPI ALIAS SeriousEngineCAPI)
 
-include(ExternalProject)
-
-# CrashRpt's own CMakeLists force-adds its demos/tests/processing tree, so it stays out of the
-# shared target model; the tools only consume the two deployed binaries.
-ExternalProject_Add(CrashRptEP
-  SOURCE_DIR "${CMAKE_CURRENT_LIST_DIR}/CrashRpt"
-  BINARY_DIR "${CMAKE_BINARY_DIR}/CrashRptBuild"
-  CMAKE_ARGS -G "${CMAKE_GENERATOR}" -A Win32
-  BUILD_COMMAND
-    ${CMAKE_COMMAND} --build "<BINARY_DIR>" --config $<CONFIG> --target CrashRpt CrashSender
-  INSTALL_COMMAND ""
-  UPDATE_DISCONNECTED ON
-  BUILD_BYPRODUCTS
-    "${CMAKE_BINARY_DIR}/CrashRptBuild/bin/CrashRpt1403.dll"
-    "${CMAKE_BINARY_DIR}/CrashRptBuild/bin/CrashSender1403.exe")
-add_library(CrashRptEP::CrashRpt1403 UNKNOWN IMPORTED GLOBAL)
-add_dependencies(CrashRptEP::CrashRpt1403 CrashRptEP)
+set(CRASHRPT_BUILD_EXTRAS OFF CACHE INTERNAL "")
+add_subdirectory(CrashRpt)
 
 add_subdirectory(EngineGui)
