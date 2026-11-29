@@ -15,8 +15,8 @@ with this program; if not, write to the Free Software Foundation, Inc.,
 
 #include "StdAfx.h"
 #include "string_widget.h"
-#include "string_widget.ui.h"
-#include "string_widget.h.moc"
+#include "ui_string_widget.h"
+#include "moc_string_widget.cpp"
 
 #include <QIcon>
 #include <QLineEdit>

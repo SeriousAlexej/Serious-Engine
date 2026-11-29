@@ -24,6 +24,7 @@ with this program; if not, write to the Free Software Foundation, Inc.,
 #include <SeriousEngineCppAPI/Templates/Stock_CModelData.h>
 #include <SeriousEngineCppAPI/Templates/Stock_CTextureData.h>
 #include <CrashRpt.h>
+#include "SeriousEngineVersion.h"
 
 #include <QIcon>
 #include <QMessageBox>
@@ -1067,7 +1068,7 @@ int CModelerApp::Run()
       CR_INSTALL_INFO info;
       memset(&info, 0, sizeof(CR_INSTALL_INFO));
       info.cb = sizeof(CR_INSTALL_INFO);
-      info.pszAppName = _T("SeriousEditorEX");
+      info.pszAppName = _T("SeriousModelerEX");
       info.dwFlags |= CR_INST_ALL_POSSIBLE_HANDLERS | CR_INST_DONT_SEND_REPORT | CR_INST_STORE_ZIP_ARCHIVES;
       info.pszErrorReportSaveDir = crash_rpt_dir;
       if (m_enableFullCrashDumps)

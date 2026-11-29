@@ -15,8 +15,8 @@ with this program; if not, write to the Free Software Foundation, Inc.,
 
 #include "StdAfx.h"
 #include "AnglePicker.h"
-#include "AnglePicker.h.moc"
-#include "AnglePicker.ui.h"
+#include "ui_AnglePicker.h"
+#include "moc_AnglePicker.cpp"
 
 AnglePicker::AnglePicker(QWidget* parent)
   : QDialog(parent)

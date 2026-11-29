@@ -2373,7 +2373,6 @@ void CModelerView::OnFileRemoveTexture()
   // remove curently selected skin texture
   CMainFrame* pMainFrame = STATIC_DOWNCAST(CMainFrame, AfxGetMainWnd());
   CModelerDoc *pDoc = (CModelerDoc *) GetDocument();
-  ASSERT( pDoc->m_emEditModel.edm_WorkingSkins.Count() != 0);
   INDEX iCurSel = pMainFrame->m_SkinComboBox.GetCurSel();
   CTextureDataInfo* ptdiSelected = pDoc->m_emEditModel.edm_WorkingSkins[iCurSel].get();
   _pTextureStock_Release( *ptdiSelected->tdi_TextureData);

@@ -1,0 +1,153 @@
+set(SRC
+  Script/AnglePicker.cpp
+  Script/AnglePicker.h
+  Script/AnglePicker.ui
+  Script/ModelConfigurationEditor.cpp
+  Script/ModelConfigurationEditor.h
+  Script/ModelConfigurationEditor.ui
+  Script/Script.h
+  Script/ScriptIcons.qrc
+  Script/ScriptIO.cpp
+  Script/ScriptIO.h
+  AnimComboBox.cpp
+  AnimComboBox.h
+  BonePicker.cpp
+  BonePicker.h
+  BonePicker.ui
+  ChildFrm.cpp
+  ChildFrm.h
+  ChoosedColorButton.cpp
+  ChoosedColorButton.h
+  ColoredButton.cpp
+  ColoredButton.h
+  CtrlEditBoolean.cpp
+  CtrlEditBoolean.h
+  DlgAutoMipModeling.cpp
+  DlgAutoMipModeling.h
+  DlgChooseAnim.cpp
+  DlgChooseAnim.h
+  DlgCreateReflectionTexture.cpp
+  DlgCreateReflectionTexture.h
+  DlgCreateSpecularTexture.cpp
+  DlgCreateSpecularTexture.h
+  DlgExportForSkinning.cpp
+  DlgExportForSkinning.h
+  DlgInfoFrame.cpp
+  DlgInfoFrame.h
+  DlgInfoPgAnim.cpp
+  DlgInfoPgAnim.h
+  DlgInfoPgGlobal.cpp
+  dlginfopgglobal.h
+  DlgInfoPgMip.cpp
+  DlgInfoPgMip.h
+  DlgInfoPgNone.cpp
+  DlgInfoPgNone.h
+  DlgInfoPgPos.cpp
+  DlgInfoPgPos.h
+  DlgInfoPgRendering.cpp
+  DlgInfoPgRendering.h
+  DlgInfoSheet.cpp
+  DlgInfoSheet.h
+  DlgMarkLinkedSurfaces.cpp
+  DlgMarkLinkedSurfaces.h
+  DlgMultiplyMapping.cpp
+  DlgMultiplyMapping.h
+  DlgNewProgress.cpp
+  DlgNewProgress.h
+  DlgNumericAlpha.cpp
+  DlgNumericAlpha.h
+  DlgPgCollision.cpp
+  DlgPgCollision.h
+  DlgPgInfoAttachingPlacement.cpp
+  DlgPgInfoAttachingPlacement.h
+  DlgPgInfoAttachingSound.cpp
+  DlgPgInfoAttachingSound.h
+  DlgPleaseWait.cpp
+  DlgPleaseWait.h
+  DlgPreferences.cpp
+  DlgPreferences.h
+  EditModel.cpp
+  EditModel.h
+  LinkedSurfaceList.cpp
+  LinkedSurfaceList.h
+  MainFrm.cpp
+  MainFrm.h
+  MipMaker.cpp
+  MipMaker.h
+  Modeler.cpp
+  Modeler.h
+  Modeler.rc
+  ModelerDoc.cpp
+  ModelerDoc.h
+  ModelerView.cpp
+  ModelerView.h
+  PaletteButton.cpp
+  PaletteButton.h
+  PaletteDialog.cpp
+  PaletteDialog.h
+  PatchPalette.cpp
+  PatchPalette.h
+  PatchPaletteButton.cpp
+  PatchPaletteButton.h
+  resource.h
+  SkyFloat.cpp
+  SkyFloat.h
+  StainsComboBox.cpp
+  StainsComboBox.h
+  StdAfx.cpp
+  StdAfx.h
+  TextureComboBox.cpp
+  TextureComboBox.h
+)
+
+add_executable(SeriousModelerEX WIN32 ${SRC})
+
+set_property(TARGET SeriousModelerEX PROPERTY qt_no_entrypoint TRUE)
+
+source_group(TREE "${CMAKE_CURRENT_SOURCE_DIR}" FILES ${SRC})
+set_property(TARGET SeriousModelerEX PROPERTY FOLDER "SeriousModelerEX")
+
+target_precompile_headers(SeriousModelerEX PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/StdAfx.h")
+
+set(CMAKE_MFC_FLAG 2)
+
+target_include_directories(SeriousModelerEX PRIVATE
+  "${CMAKE_SOURCE_DIR}"
+  "${CMAKE_CURRENT_SOURCE_DIR}"
+  "${CMAKE_BINARY_DIR}"
+  "${CMAKE_SOURCE_DIR}/qtsolutions/qtwinmigrate/src"
+  "${CRASHRPT_ROOT_DIR}/include")
+
+target_compile_definitions(SeriousModelerEX PRIVATE
+  _AFXDLL UNICODE _UNICODE
+  QT_QTWINMIGRATE_IMPORT)
+
+target_link_options(SeriousModelerEX PRIVATE /DEBUG)
+
+target_link_libraries(SeriousModelerEX PRIVATE
+  EngineEX
+  SeriousEngineCAPI
+  qtwinmigrate
+  Qt6::Core Qt6::Gui Qt6::Widgets
+  htmlhelp)
+
+set_target_properties(SeriousModelerEX PROPERTIES
+  AUTOMOC ON
+  AUTOUIC ON
+  AUTORCC ON
+  CXX_STANDARD 20
+  CXX_STANDARD_REQUIRED ON
+  CXX_EXTENSIONS OFF
+  DEBUG_POSTFIX "D"
+  PDB_OUTPUT_DIRECTORY_RELEASE "${CMAKE_BINARY_DIR}/pdb/Release"
+  PDB_OUTPUT_DIRECTORY_DEBUG "${CMAKE_BINARY_DIR}/pdb/Debug")
+
+install(TARGETS SeriousModelerEX RUNTIME DESTINATION .)
+
+install(CODE "
+  execute_process(
+    COMMAND \"${WINDEPLOYQT_EXECUTABLE}\"
+      --no-translations --no-system-d3d-compiler --no-system-dxc-compiler --no-opengl-sw
+      --skip-plugin-types generic,tls,networkinformation,sqldrivers
+      \"\${CMAKE_INSTALL_PREFIX}/SeriousModelerEX.exe\"
+    COMMAND_ERROR_IS_FATAL ANY)")

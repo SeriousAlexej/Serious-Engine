@@ -52,7 +52,7 @@ CDlgPgPosition::~CDlgPgPosition()
 BOOL CDlgPgPosition::OnInitDialog()
 {
   BOOL res = CPropertyPage::OnInitDialog();
-  HICON pick_icon = static_cast<HICON>(::LoadImage(theApp.m_hInstance, MAKEINTRESOURCE(IDI_ICON_PICK), IMAGE_ICON, 16, 16, LR_DEFAULTCOLOR));
+  HICON pick_icon = static_cast<HICON>(::LoadImage(theApp.m_hInstance, MAKEINTRESOURCE(IDI_ICON_PICK), IMAGE_ICON, 16, 16, LR_SHARED));
   if (pick_icon)
   {
     auto* pick_button = static_cast<CButton*>(GetDlgItem(IDC_PICK_ROTATION));

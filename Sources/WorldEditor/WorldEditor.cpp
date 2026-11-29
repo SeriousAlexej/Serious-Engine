@@ -26,6 +26,7 @@ with this program; if not, write to the Free Software Foundation, Inc.,
 #include <EngineGui/ImportedMesh.h>
 #include <EngineGui/Object3D_IO.h>
 #include <CrashRpt.h>
+#include "SeriousEngineVersion.h"
 
 #include <QIcon>
 #include <QMessageBox>
@@ -2557,7 +2558,7 @@ void CWorldEditorApp::OnConvertWorlds()
   if( bConvertError) {
     fsErrorFile.PutLine_t( "DONE.");
     fsErrorFile.Close();
-    WarningMessage( "There were some errors in conversion. They are listed in file:\n %s", fnErrorFile);
+    WarningMessage( "There were some errors in conversion. They are listed in file:\n %s", static_cast<const char*>(fnErrorFile));
   }
 }
 
@@ -3095,7 +3096,7 @@ void FindEmptyBrushes( void)
             if( itbm->bm_abscSectors.Count() == 0)
             {
               CPrintF("Found brush named %s, without sectors in mip %d at coordinates: (%g, %g, %g)\n",
-                iten->GetName(), iMip, vPos(1), vPos(2), vPos(3));
+                static_cast<const char*>(iten->GetName()), iMip, vPos(1), vPos(2), vPos(3));
             }
             iMip++;
           }
@@ -3128,7 +3129,7 @@ void CWorldEditorApp::DisplayHelp(const CTFileName &fnHlk, UINT uCommand, DWORD 
   {
     (void) strError;
     if (fnHlk.FileExt()==".ecl") {
-      WarningMessage("No help available for class: %s", fnHlk.FileName());
+      WarningMessage("No help available for class: %s", static_cast<const char*>(fnHlk.FileName()));
     }
     bHlkFound = FALSE;
   }

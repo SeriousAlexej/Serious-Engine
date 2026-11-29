@@ -15,7 +15,6 @@ with this program; if not, write to the Free Software Foundation, Inc.,
 
 #include "StdAfx.h"
 #include "color_widget.h"
-#include "color_widget.h.moc"
 
 #include <QMouseEvent>
 #include <QPainter>

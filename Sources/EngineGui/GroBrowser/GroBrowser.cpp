@@ -15,9 +15,7 @@ with this program; if not, write to the Free Software Foundation, Inc.,
 
 #include "stdh.h"
 #include "GroBrowser.h"
-#include "GroBrowser.h.moc"
-#include "GroBrowser.ui.h"
-#include "GroBrowser.qrc.h"
+#include "ui_GroBrowser.h"
 
 #include <SeriousEngineCppAPI/Templates/Stock_CTextureData.h>
 
@@ -156,7 +154,7 @@ GroBrowser::~GroBrowser()
     mp_cache_builder->disconnect(this);
     mp_cache_builder->requestInterruption();
     mp_cache_builder->wait();
-    mp_root_node.release();
+    mp_root_node.reset();
   }
 }
 
@@ -490,6 +488,8 @@ void GroBrowser::_UpdatePreview()
       }
       catch (const char*)
       {
+        if (textureData)
+          _pTextureStock_Release(*textureData);
         textureData.Reset();
       }
 

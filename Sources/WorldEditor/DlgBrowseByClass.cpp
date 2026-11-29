@@ -19,8 +19,6 @@ with this program; if not, write to the Free Software Foundation, Inc.,
 #include "stdafx.h"
 #include "DlgBrowseByClass.h"
 
-#include <unordered_map>
-
 #ifdef _DEBUG
 #undef new
 #define new DEBUG_NEW
@@ -44,15 +42,16 @@ CDynamicContainer_CEntity dcEntities;
 #define COLUMN_DESCRIPTION 2
 #define COLUMN_SECTOR_NAME 3
 #define COLUMN_INDEX 4
-#define COLUMN_SPAWN_FLAGS 5
-#define COLUMN_DISTANCE 6
-#define COLUMN_X 7
-#define COLUMN_Y 8
-#define COLUMN_Z 9
-#define COLUMN_H 10 
-#define COLUMN_P 11
-#define COLUMN_B 12
-#define COLUMN_PROPERTY_START 13
+#define COLUMN_ID 5
+#define COLUMN_SPAWN_FLAGS 6
+#define COLUMN_DISTANCE 7
+#define COLUMN_X 8
+#define COLUMN_Y 9
+#define COLUMN_Z 10
+#define COLUMN_H 11 
+#define COLUMN_P 12
+#define COLUMN_B 13
+#define COLUMN_PROPERTY_START 14
 
 static constexpr UINT_PTR g_filter_timer_id = 42;
 
@@ -271,6 +270,12 @@ CTString GetItemValue(CEntity_ *pen_, INDEX iColumn, INDEX &iFormat)
     {
       strResult=pbsc->bsc_strName;
     }
+    break;
+  }
+  case COLUMN_ID:
+  {
+    strResult.PrintF("%d", pen->en_ulID);
+    iFormat=PDF_INDEX;
     break;
   }
   case COLUMN_X:
@@ -523,6 +528,7 @@ END_MESSAGE_MAP()
 // CDlgBrowseByClass message handlers
 
 #define INDEX_PERCENTAGE 4
+#define ID_PERCENTAGE 4
 #define CLASS_PERCENTAGE 12
 #define NAME_PERCENTAGE 16
 #define DESCRIPTION_PERCENTAGE 16
@@ -660,6 +666,7 @@ void CDlgBrowseByClass::InitializeListColumns(void)
   PIX pixDescription      = rectListControl.Width()*DESCRIPTION_PERCENTAGE/100;
   PIX pixSectorName       = rectListControl.Width()*SECTOR_NAME_PERCENTAGE/100;
   PIX pixEntityIndex      = rectListControl.Width()*INDEX_PERCENTAGE/100;
+  PIX pixEntityID         = rectListControl.Width()*ID_PERCENTAGE/100;
   PIX pixSpawnFlags       = rectListControl.Width()*FLAGS_PERCENTAGE/100;
   PIX pixDistance         = rectListControl.Width()*DISTANCE_PERCENTAGE/100;
   m_listEntities.InsertColumn( COLUMN_CLASS, L"Class", LVCFMT_LEFT, pixEntityClassName);
@@ -667,10 +674,11 @@ void CDlgBrowseByClass::InitializeListColumns(void)
   m_listEntities.InsertColumn( COLUMN_DESCRIPTION, L"Description", LVCFMT_LEFT, pixDescription);
   m_listEntities.InsertColumn( COLUMN_SECTOR_NAME, L"Sector name", LVCFMT_LEFT, pixSectorName);
   m_listEntities.InsertColumn( COLUMN_INDEX, L"No", LVCFMT_LEFT, pixEntityIndex);
+  m_listEntities.InsertColumn( COLUMN_ID, L"ID", LVCFMT_LEFT, pixEntityID);
   m_listEntities.InsertColumn( COLUMN_SPAWN_FLAGS, L"Spawn Flags", LVCFMT_LEFT, pixSpawnFlags);
   m_listEntities.InsertColumn( COLUMN_DISTANCE, L"Distance", LVCFMT_LEFT, pixDistance);
   PIX pixPlacement = (rectListControl.Width()-
-    (pixEntityIndex+pixEntityClassName+pixInstanceName+
+    (pixEntityIndex+pixEntityID+pixEntityClassName+pixInstanceName+
     pixDescription+pixSectorName+pixSpawnFlags+pixDistance))/6;
   m_listEntities.InsertColumn( COLUMN_X, L"X", LVCFMT_LEFT, pixPlacement);
   m_listEntities.InsertColumn( COLUMN_Y, L"Y", LVCFMT_LEFT, pixPlacement);
@@ -742,7 +750,12 @@ void CDlgBrowseByClass::AdjustSize()
   auto* filter_label = GetDlgItem(IDC_FILTER_LABEL);
   TEXTMETRIC text_metric;
   ZeroMemory(&text_metric, sizeof(TEXTMETRIC));
-  GetTextMetrics(filter_label->GetDC()->GetSafeHdc(), &text_metric);
+  CDC* pFilterLabelDC = filter_label->GetDC();
+  if (pFilterLabelDC != nullptr)
+  {
+    GetTextMetrics(pFilterLabelDC->GetSafeHdc(), &text_metric);
+    filter_label->ReleaseDC(pFilterLabelDC);
+  }
   const int filter_label_width = min(INDEX(text_metric.tmMaxCharWidth * strlen("Filter:")), pixw / 3);
   filter_label->MoveWindow(pixx + pixw * 1, rect.top, filter_label_width, text_metric.tmHeight);
   GetDlgItem(IDC_EDIT_FILTERENTITY)->MoveWindow(pixx + pixw * 1 + filter_label_width + 8, rect.top, pixw - filter_label_width - 16, text_metric.tmHeight);
@@ -1241,7 +1254,8 @@ void CDlgBrowseByClass::OnDisplayImportants()
 
 void CDlgBrowseByClass::OnEnChangeEditFilterentity()
 {
-  UpdateData(TRUE);
+  GetDlgItemText(IDC_EDIT_FILTERENTITY, m_filter_string);
+  m_filter_string_qstring = QString::fromWCharArray(m_filter_string);
   if (m_filter_timer != 0)
   {
     m_filter_timer = 0;
@@ -1261,7 +1275,7 @@ void CDlgBrowseByClass::OnTimer(UINT eventID)
   CDialog::OnTimer(eventID);
 }
 
-bool CDlgBrowseByClass::_EntityMatchesStringFilter(CEntityPtr entity) const
+bool CDlgBrowseByClass::_EntityMatchesStringFilter(CEntityPtr entity)
 {
   if (m_filter_string_qstring.isEmpty())
     return true;
@@ -1274,12 +1288,14 @@ bool CDlgBrowseByClass::_EntityMatchesStringFilter(CEntityPtr entity) const
   if (entity_description.contains(m_filter_string_qstring, Qt::CaseInsensitive))
     return true;
 
-  static std::unordered_map<const CDLLEntityClass_*, QString> class_names_cache;
-  auto class_name_it = class_names_cache.find(entity->en_pecClass->ec_pdecDLLClass);
-  if (class_name_it == class_names_cache.end())
-    class_name_it = class_names_cache.emplace(
-      entity->en_pecClass->ec_pdecDLLClass,
-      QString::fromLocal8Bit(entity->en_pecClass->ec_pdecDLLClass->dec_strName)).first;
-  const auto& entity_class = class_name_it->second;
-  return entity_class.contains(m_filter_string_qstring, Qt::CaseInsensitive);
+  if (QString::number(entity->en_ulID).contains(m_filter_string_qstring))
+    return true;
+
+  CDLLEntityClassPtr pdecDLLClass = entity->en_pecClass->ec_pdecDLLClass;
+  auto class_name_it = m_class_names_cache.find(pdecDLLClass.get_handle());
+  if (class_name_it == m_class_names_cache.end())
+    class_name_it = m_class_names_cache.emplace(
+      pdecDLLClass.get_handle(),
+      QString::fromLocal8Bit(pdecDLLClass->dec_strName)).first;
+  return class_name_it->second.contains(m_filter_string_qstring, Qt::CaseInsensitive);
 }

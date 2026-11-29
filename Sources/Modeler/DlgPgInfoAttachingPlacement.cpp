@@ -134,7 +134,7 @@ BOOL CDlgPgInfoAttachingPlacement::OnInitDialog()
 {
   BOOL res = CPropertyPage::OnInitDialog();
   EnableToolTips(TRUE);
-  HICON boneIcon = static_cast<HICON>(::LoadImage(theApp.m_hInstance, MAKEINTRESOURCE(IDI_BONE), IMAGE_ICON, 16, 16, LR_DEFAULTCOLOR));
+  HICON boneIcon = static_cast<HICON>(::LoadImage(theApp.m_hInstance, MAKEINTRESOURCE(IDI_BONE), IMAGE_ICON, 16, 16, LR_SHARED));
   if (boneIcon)
   {
     auto* p_pickBoneButton = static_cast<CButton*>(GetDlgItem(IDC_PICK_ATTACHMENT_BONE));
@@ -487,7 +487,9 @@ void CDlgPgInfoAttachingPlacement::OnRemoveAttachingPlacement()
 
   pDoc->ClearAttachments();
 
-  pDoc->m_emEditModel.edm_aamAttachedModels.erase(pDoc->m_emEditModel.edm_aamAttachedModels.begin() + m_iActivePlacement);
+  auto &amModels = pDoc->m_emEditModel.edm_aamAttachedModels;
+  amModels[ m_iActivePlacement].swap(amModels.back());
+  amModels.pop_back();
   pMD->md_aampAttachedPosition.Delete( *pampModelPosition);
 
   pDoc->SetupAttachments();
@@ -513,7 +515,6 @@ void CDlgPgInfoAttachingPlacement::FillAttachmentModelAnimationCombo()
   if( pDoc == NULL) return;
   m_comboAttachmentModelAnimation.ResetContent();
 
-  ASSERT( m_iActivePlacement < pDoc->m_emEditModel.edm_aamAttachedModels.Count());
   // obtain info about active attached model
   CAttachedModel *pamAttachedModel = pDoc->m_emEditModel.edm_aamAttachedModels[ m_iActivePlacement].get();
 

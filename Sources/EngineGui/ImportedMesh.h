@@ -79,4 +79,4 @@ private:
   void FillConversionArrays_t(const FLOATmatrix3D& mTransform, const aiScene* aiSceneMain);
 };
 
-#endif IMPORTED_MESH_H
+#endif

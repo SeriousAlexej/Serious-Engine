@@ -14,7 +14,7 @@ with this program; if not, write to the Free Software Foundation, Inc.,
 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA. */
 
 #include "StdAfx.h"
-#include "ui_property_factory.h"
+#include "property_ui_factory.h"
 
 #include <string>
 #include <stdexcept>

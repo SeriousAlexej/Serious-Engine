@@ -39,16 +39,34 @@ namespace
     if (scene.mNumAnimations == 1 && (strlen(scene.mAnimations[0]->mName.C_Str()) == 0 || animName.empty()))
       return scene.mAnimations[0];
 
+    std::string wantedName(animName);
+    std::transform(wantedName.begin(), wantedName.end(), wantedName.begin(),
+      [](unsigned char c) { return std::toupper(c); });
+
     for (size_t animIndex = 0; animIndex < scene.mNumAnimations; ++animIndex)
     {
       auto& anim = *scene.mAnimations[animIndex];
       std::string currAnimName(anim.mName.C_Str());
       std::transform(currAnimName.begin(), currAnimName.end(), currAnimName.begin(),
         [](unsigned char c) { return std::toupper(c); });
-      if (currAnimName == animName)
+      if (currAnimName == wantedName)
         return &anim;
     }
 
+    return nullptr;
+  }
+
+  const aiNode* FindNodeByName(const aiNode& node, const std::string& name)
+  {
+    if (name == node.mName.C_Str())
+      return &node;
+
+    for (size_t childIndex = 0; childIndex < node.mNumChildren; ++childIndex)
+    {
+      const aiNode* found = FindNodeByName(*node.mChildren[childIndex], name);
+      if (found != nullptr)
+        return found;
+    }
     return nullptr;
   }
 
@@ -107,7 +125,7 @@ namespace
     }
   };
 
-  std::map<std::string, AnimKeys> GetBoneAnimKeys(const aiAnimation& anim, const BlenderFCurve::InterpolationMode interpolation)
+  std::map<std::string, AnimKeys> GetBoneAnimKeys(const aiScene& scene, const aiAnimation& anim, const BlenderFCurve::InterpolationMode interpolation)
   {
     std::map<std::string, AnimKeys> result;
 
@@ -188,6 +206,42 @@ namespace
       finalizeCurve(animKeys.m_curveScaleX);
       finalizeCurve(animKeys.m_curveScaleY);
       finalizeCurve(animKeys.m_curveScaleZ);
+
+      if (animKeys.m_curvePosX.empty() || animKeys.m_curveQuatW.empty() || animKeys.m_curveScaleX.empty())
+      {
+        aiVector3D scaling(1.0f, 1.0f, 1.0f);
+        aiQuaternion rotation;
+        aiVector3D position;
+        const aiNode* staticNode = FindNodeByName(*scene.mRootNode, boneName);
+        if (staticNode != nullptr)
+          staticNode->mTransformation.Decompose(scaling, rotation, position);
+
+        auto addConstantKey = [](BlenderFCurve::TAnimCurve& curve, float value)
+          {
+            auto& key = curve.emplace_back();
+            key.vec[1][1] = value;
+          };
+
+        if (animKeys.m_curvePosX.empty())
+        {
+          addConstantKey(animKeys.m_curvePosX, position.x);
+          addConstantKey(animKeys.m_curvePosY, position.y);
+          addConstantKey(animKeys.m_curvePosZ, position.z);
+        }
+        if (animKeys.m_curveQuatW.empty())
+        {
+          addConstantKey(animKeys.m_curveQuatW, rotation.w);
+          addConstantKey(animKeys.m_curveQuatX, rotation.x);
+          addConstantKey(animKeys.m_curveQuatY, rotation.y);
+          addConstantKey(animKeys.m_curveQuatZ, rotation.z);
+        }
+        if (animKeys.m_curveScaleX.empty())
+        {
+          addConstantKey(animKeys.m_curveScaleX, scaling.x);
+          addConstantKey(animKeys.m_curveScaleY, scaling.y);
+          addConstantKey(animKeys.m_curveScaleZ, scaling.z);
+        }
+      }
     }
 
     return result;
@@ -235,7 +289,7 @@ ImportedSkeletalAnimation::ImportedSkeletalAnimation(
   else
     m_duration = optDuration;
 
-  BakeFrames(*animation, interpolation);
+  BakeFrames(*aiSceneMain, *animation, interpolation);
 }
 
 void ImportedSkeletalAnimation::ReapplyByReference(const ImportedSkeleton& refSkeleton)
@@ -276,11 +330,11 @@ std::vector<std::string> ImportedSkeletalAnimation::GetAnimationsInFile(const CT
   return anims;
 }
 
-void ImportedSkeletalAnimation::BakeFrames(const aiAnimation& anim, const BlenderFCurve::InterpolationMode interpolation)
+void ImportedSkeletalAnimation::BakeFrames(const aiScene& scene, const aiAnimation& anim, const BlenderFCurve::InterpolationMode interpolation)
 {
   const double ticksPerFrame = anim.mDuration / m_frames.size();
 
-  const auto& animKeys = GetBoneAnimKeys(anim, interpolation);
+  const auto& animKeys = GetBoneAnimKeys(scene, anim, interpolation);
 
   for (auto it = animKeys.begin(); it != animKeys.end(); ++it)
   {

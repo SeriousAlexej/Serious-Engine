@@ -14,7 +14,7 @@ with this program; if not, write to the Free Software Foundation, Inc.,
 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA. */
 
 #include "StdAfx.h"
-#include "ui_property_factory.h"
+#include "property_ui_factory.h"
 #include "base_entity_property_tree_item.h"
 #include "color_widget.h"
 #include "WorldEditor.h"
@@ -87,7 +87,7 @@ public:
   COLOR CacheColor(const QColorDialog& color_dialog)
   {
     const auto col = color_dialog.selectedColor();
-    m_hue = col.hue();
+    m_hue = static_cast<int>(col.hsvHue());
     m_sat = col.saturation();
     m_val = col.value();
     m_alp = col.alpha();

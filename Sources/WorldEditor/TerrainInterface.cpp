@@ -1349,6 +1349,13 @@ void ToggleLayerVisibleFlag(CTIButton *ptib, CPoint pt, CDrawPortPtr pdp)
   }
 }
 
+// tib_pfData1 of the layer buttons holds the byte offset of the field inside the engine CTerrainLayer
+// derive it from the CAPI member accessors (offsetof of the wrapper view class gives wrapper-layout offsets)
+static FLOAT* LayerFieldOffset(CTerrainLayer_* pHdl, void* pField)
+{
+  return (FLOAT*)((UBYTE*)pField - (UBYTE*)pHdl);
+}
+
 void ToggleFlag(CTIButton *ptib, CPoint pt, CDrawPortPtr pdp)
 {
   INDEX iLayer=ptib->tib_iLayer;
@@ -2447,7 +2454,7 @@ void CTerrainInterface::InitializeInterface(CDrawPortPtr pdp)
 
       ptib=AddButton(dcButtons, LAYER_SPACING_V/2, LAYER_SPACING_V/2, 16, 16, iLayer, -1, "Layer visibility");
       UpdateLayerVisibleFlag(ptib, {});
-      ptib->tib_pfData1=(FLOAT*)offsetof(CTerrainLayer, tl_bVisible);
+      ptib->tib_pfData1=LayerFieldOffset(tlLayer.get_handle(), CTerrainLayer_tl_bVisible(tlLayer.get_handle()));
       ptib->SetFunctions( NULL, ToggleLayerVisibleFlag, NULL, NULL, NULL, UpdateLayerVisibleFlag);
 
       ptib=AddButton(dcButtons,
@@ -2477,63 +2484,63 @@ void CTerrainInterface::InitializeInterface(CDrawPortPtr pdp)
   #define ICON_LINE2_Y  26
 
         ptib=AddButton(dcButtons, ICON_COVERAGE_X,ICON_LINE1_Y,16,16,iLayer,17, "Layer coverage");
-        ptib->SetData(0, 1, CHANGE_NORMALIZED_SENSITIVITY, FALSE, (FLOAT*)offsetof(CTerrainLayer, tl_fCoverage));
+        ptib->SetData(0, 1, CHANGE_NORMALIZED_SENSITIVITY, FALSE, LayerFieldOffset(tlLayer.get_handle(), CTerrainLayer_tl_fCoverage(tlLayer.get_handle())));
         ptib->SetFunctions( NULL, NULL, ChangeLayerDistributionData);
         ptib->tib_pGetClickMoveData=GetNormalizedPercentageInfo;
         ptib=AddButton(dcButtons, ICON_COVERAGE_X,ICON_LINE2_Y,16,16,iLayer,21, "Layer coverage noise");
-        ptib->SetData(0, 1, CHANGE_NORMALIZED_SENSITIVITY, FALSE, (FLOAT*)offsetof(CTerrainLayer, tl_fCoverageNoise));
+        ptib->SetData(0, 1, CHANGE_NORMALIZED_SENSITIVITY, FALSE, LayerFieldOffset(tlLayer.get_handle(), CTerrainLayer_tl_fCoverageNoise(tlLayer.get_handle())));
         ptib->SetFunctions( NULL, NULL, ChangeLayerDistributionData);
         ptib->tib_pGetClickMoveData=GetNormalizedPercentageInfo;
 
         ptib=AddButton(dcButtons, ICON_FILTER_X,  ICON_LINE1_Y,16,16,iLayer,14, "Max altitude");
-        ptib->SetData(0, 1, CHANGE_NORMALIZED_SENSITIVITY, FALSE, (FLOAT*)offsetof(CTerrainLayer, tl_fMaxAltitude));
+        ptib->SetData(0, 1, CHANGE_NORMALIZED_SENSITIVITY, FALSE, LayerFieldOffset(tlLayer.get_handle(), CTerrainLayer_tl_fMaxAltitude(tlLayer.get_handle())));
         ptib->SetFunctions( NULL, NULL, ChangeLayerDistributionData);
         ptib->tib_pGetClickMoveData=GetNormalizedPercentageInfo;
         ptib=AddButton(dcButtons, ICON_FADE_X,  ICON_LINE1_Y,16,16,iLayer,29, "Max altitude fade");
         ptib->SetFunctions( NULL, NULL, ChangeLayerDistributionData);
         ptib->tib_pGetClickMoveData=GetNormalizedPercentageInfo;
-        ptib->SetData(0, 1, CHANGE_NORMALIZED_SENSITIVITY, FALSE, (FLOAT*)offsetof(CTerrainLayer, tl_fMaxAltitudeFade));
+        ptib->SetData(0, 1, CHANGE_NORMALIZED_SENSITIVITY, FALSE, LayerFieldOffset(tlLayer.get_handle(), CTerrainLayer_tl_fMaxAltitudeFade(tlLayer.get_handle())));
         ptib=AddButton(dcButtons, ICON_NOISE_X, ICON_LINE1_Y,16,16,iLayer,21, "Max altitude noise");
-        ptib->SetData(0, 1, CHANGE_NORMALIZED_SENSITIVITY, FALSE, (FLOAT*)offsetof(CTerrainLayer, tl_fMaxAltitudeNoise));
+        ptib->SetData(0, 1, CHANGE_NORMALIZED_SENSITIVITY, FALSE, LayerFieldOffset(tlLayer.get_handle(), CTerrainLayer_tl_fMaxAltitudeNoise(tlLayer.get_handle())));
         ptib->SetFunctions( NULL, NULL, ChangeLayerDistributionData);
         ptib->tib_pGetClickMoveData=GetNormalizedPercentageInfo;
   
         ptib=AddButton(dcButtons, ICON_FILTER_X, ICON_LINE2_Y,16,16,iLayer,13, "Min altitude");
-        ptib->SetData(0, 1, CHANGE_NORMALIZED_SENSITIVITY, FALSE, (FLOAT*)offsetof(CTerrainLayer, tl_fMinAltitude));
+        ptib->SetData(0, 1, CHANGE_NORMALIZED_SENSITIVITY, FALSE, LayerFieldOffset(tlLayer.get_handle(), CTerrainLayer_tl_fMinAltitude(tlLayer.get_handle())));
         ptib->SetFunctions( NULL, NULL, ChangeLayerDistributionData);
         ptib->tib_pGetClickMoveData=GetNormalizedPercentageInfo;
         ptib=AddButton(dcButtons, ICON_FADE_X, ICON_LINE2_Y,16,16,iLayer,29, "Min altitude fade");
-        ptib->SetData(0, 1, CHANGE_NORMALIZED_SENSITIVITY, FALSE, (FLOAT*)offsetof(CTerrainLayer, tl_fMinAltitudeFade));
+        ptib->SetData(0, 1, CHANGE_NORMALIZED_SENSITIVITY, FALSE, LayerFieldOffset(tlLayer.get_handle(), CTerrainLayer_tl_fMinAltitudeFade(tlLayer.get_handle())));
         ptib->SetFunctions( NULL, NULL, ChangeLayerDistributionData);
         ptib->tib_pGetClickMoveData=GetNormalizedPercentageInfo;
         ptib=AddButton(dcButtons, ICON_NOISE_X, ICON_LINE2_Y,16,16,iLayer,21, "Min altitude noise");
-        ptib->SetData(0, 1, CHANGE_NORMALIZED_SENSITIVITY, FALSE, (FLOAT*)offsetof(CTerrainLayer, tl_fMinAltitudeNoise));
+        ptib->SetData(0, 1, CHANGE_NORMALIZED_SENSITIVITY, FALSE, LayerFieldOffset(tlLayer.get_handle(), CTerrainLayer_tl_fMinAltitudeNoise(tlLayer.get_handle())));
         ptib->SetFunctions( NULL, NULL, ChangeLayerDistributionData);
         ptib->tib_pGetClickMoveData=GetNormalizedPercentageInfo;
   
         ptib=AddButton(dcButtons, ICON_FILTER_X+ICON_SLOPE_OFFSET, ICON_LINE1_Y,16,16,iLayer,16, "Max slope");
-        ptib->SetData(0, 1, CHANGE_NORMALIZED_SENSITIVITY, FALSE, (FLOAT*)offsetof(CTerrainLayer, tl_fMaxSlope));
+        ptib->SetData(0, 1, CHANGE_NORMALIZED_SENSITIVITY, FALSE, LayerFieldOffset(tlLayer.get_handle(), CTerrainLayer_tl_fMaxSlope(tlLayer.get_handle())));
         ptib->SetFunctions( NULL, NULL, ChangeLayerDistributionData);
         ptib->tib_pGetClickMoveData=GetNormalizedPercentageInfo;
         ptib=AddButton(dcButtons, ICON_FADE_X+ICON_SLOPE_OFFSET, ICON_LINE1_Y,16,16,iLayer,29, "Max slope fade");
-        ptib->SetData(0, 1, CHANGE_NORMALIZED_SENSITIVITY, FALSE, (FLOAT*)offsetof(CTerrainLayer, tl_fMaxSlopeFade));
+        ptib->SetData(0, 1, CHANGE_NORMALIZED_SENSITIVITY, FALSE, LayerFieldOffset(tlLayer.get_handle(), CTerrainLayer_tl_fMaxSlopeFade(tlLayer.get_handle())));
         ptib->SetFunctions( NULL, NULL, ChangeLayerDistributionData);
         ptib->tib_pGetClickMoveData=GetNormalizedPercentageInfo;
         ptib=AddButton(dcButtons, ICON_NOISE_X+ICON_SLOPE_OFFSET, ICON_LINE1_Y,16,16,iLayer,21, "Max slope noise");
-        ptib->SetData(0, 1, CHANGE_NORMALIZED_SENSITIVITY, FALSE, (FLOAT*)offsetof(CTerrainLayer, tl_fMaxSlopeNoise));
+        ptib->SetData(0, 1, CHANGE_NORMALIZED_SENSITIVITY, FALSE, LayerFieldOffset(tlLayer.get_handle(), CTerrainLayer_tl_fMaxSlopeNoise(tlLayer.get_handle())));
         ptib->SetFunctions( NULL, NULL, ChangeLayerDistributionData);
         ptib->tib_pGetClickMoveData=GetNormalizedPercentageInfo;
   
         ptib=AddButton(dcButtons, ICON_FILTER_X+ICON_SLOPE_OFFSET, ICON_LINE2_Y,16,16,iLayer,15, "Min slope");
-        ptib->SetData(0, 1, CHANGE_NORMALIZED_SENSITIVITY, FALSE, (FLOAT*)offsetof(CTerrainLayer, tl_fMinSlope));
+        ptib->SetData(0, 1, CHANGE_NORMALIZED_SENSITIVITY, FALSE, LayerFieldOffset(tlLayer.get_handle(), CTerrainLayer_tl_fMinSlope(tlLayer.get_handle())));
         ptib->SetFunctions( NULL, NULL, ChangeLayerDistributionData);
         ptib->tib_pGetClickMoveData=GetNormalizedPercentageInfo;
         ptib=AddButton(dcButtons, ICON_FADE_X+ICON_SLOPE_OFFSET, ICON_LINE2_Y,16,16,iLayer,29, "Min slope fade");
-        ptib->SetData(0, 1, CHANGE_NORMALIZED_SENSITIVITY, FALSE, (FLOAT*)offsetof(CTerrainLayer, tl_fMinSlopeFade));
+        ptib->SetData(0, 1, CHANGE_NORMALIZED_SENSITIVITY, FALSE, LayerFieldOffset(tlLayer.get_handle(), CTerrainLayer_tl_fMinSlopeFade(tlLayer.get_handle())));
         ptib->SetFunctions( NULL, NULL, ChangeLayerDistributionData);
         ptib->tib_pGetClickMoveData=GetNormalizedPercentageInfo;
         ptib=AddButton(dcButtons, ICON_NOISE_X+ICON_SLOPE_OFFSET, ICON_LINE2_Y,16,16,iLayer,21, "Min slope noise");
-        ptib->SetData(0, 1, CHANGE_NORMALIZED_SENSITIVITY, FALSE, (FLOAT*)offsetof(CTerrainLayer, tl_fMinSlopeFade));
+        ptib->SetData(0, 1, CHANGE_NORMALIZED_SENSITIVITY, FALSE, LayerFieldOffset(tlLayer.get_handle(), CTerrainLayer_tl_fMinSlopeFade(tlLayer.get_handle())));
         ptib->SetFunctions( NULL, NULL, ChangeLayerDistributionData);
         ptib->tib_pGetClickMoveData=GetNormalizedPercentageInfo;
 

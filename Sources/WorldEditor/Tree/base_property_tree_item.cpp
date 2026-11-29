@@ -15,7 +15,6 @@ with this program; if not, write to the Free Software Foundation, Inc.,
 
 #include "StdAfx.h"
 #include "base_property_tree_item.h"
-#include "base_property_tree_item.h.moc"
 
 BasePropertyTreeItem::BasePropertyTreeItem(BasePropertyTreeItem* parent)
   : QObject(nullptr)

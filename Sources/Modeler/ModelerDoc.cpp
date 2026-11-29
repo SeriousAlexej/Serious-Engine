@@ -17,10 +17,10 @@ with this program; if not, write to the Free Software Foundation, Inc.,
 //
 
 #include "stdafx.h"
-#include <SeriousEngineCAPI/Templates/Stock_CAnimData.h>
-#include <SeriousEngineCAPI/Templates/Stock_CTextureData.h>
-#include <SeriousEngineCAPI/Templates/Stock_CSoundData.h>
-#include <SeriousEngineCAPI/Templates/Stock_CModelData.h>
+#include <SeriousEngineCppAPI/Templates/Stock_CAnimData.h>
+#include <SeriousEngineCppAPI/Templates/Stock_CTextureData.h>
+#include <SeriousEngineCppAPI/Templates/Stock_CSoundData.h>
+#include <SeriousEngineCppAPI/Templates/Stock_CModelData.h>
 
 //#include <Engine/Build.h>
 

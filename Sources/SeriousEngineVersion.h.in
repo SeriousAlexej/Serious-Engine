@@ -1,0 +1,5 @@
+#pragma once
+
+#define SERIOUS_ENGINE_ABOUT_TEXT \
+  "<p>Serious Editor EX / Serious Modeler EX @SERIOUS_ENGINE_VERSION@<br/>This software is licensed under the GNU GPL v2</p>" \
+  "<p>More info and latest releases are available at<br/><a href=\"https://github.com/SeriousAlexej/Serious-Engine\">https://github.com/SeriousAlexej/Serious-Engine</a></p>"
