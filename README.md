@@ -115,85 +115,35 @@ Enhanced and somewhat fixed version of engine tools (Modeler, World Editor)
   </p>
 </details>
 
-Original ReadMe:
-=======================
-
-This is the source code for Serious Engine v.1.10, including the following projects:
-
-* `DedicatedServer`
-* `Ecc` The *Entity Class Compiler*, a custom build tool used to compile *.es files
-* `Engine` Serious Engine 1.10
-* `EngineGUI` Common GUI things for game tools
-* `EntitiesMP` All the entity logic
-* `GameGUIMP` Common GUI things for game tools
-* `GameMP` All the game logic
-* `Modeler` Serious Modeler
-* `RCon` Used to connect to servers using an admin password
-* `SeriousSam` The main game executable
-* `SeriousSkaStudio` Serious Ska Studio
-* `WorldEditor` Serious Editor
-* `DecodeReport` Used to decode crash *.rpt files
-* `Depend` Used to build a list of dependency files based on a list of root files
-* `LWSkaExporter` Exporter for use in LightWave
-* `MakeFONT` Used for generating *.fnt files
-* `Shaders` Compiled shaders
-* `GameAgent` The serverlist masterserver written in Python
-* `libogg`, `libvorbis` Third party libraries used for playing OGG-encoded ingame music (see http://www.vorbis.com/ for more information)
-
-These have been modified to run correctly under the recent version of Windows. (Tested: Win7 x64, Win8 x64, Win8.1 x64)
-
-Building
---------
+### Building
 
 To build Serious Editor EX and Serious Modeler EX, you'll need Visual Studio 2022 (Professional or Community edition), CMake on PATH, and all git submodules checked out (`git submodule update --init`).
 
 Do not use spaces in the path to the sources.
 
-Configure, build, and install with CMake (the build tree is kept out of the sources):
+Configure, build, and install with CMake:
 
-    cmake -S Sources -B ..\Serious-Engine-C_build -G "Visual Studio 17 2022" -A Win32
-    cmake --build ..\Serious-Engine-C_build --config Release
-    cmake --install ..\Serious-Engine-C_build --prefix ..\Serious-Engine-C_install
+```bash
+cmake -S Sources -B ../Serious-Engine-build -G "Visual Studio 17 2022" -A Win32
+cmake --build ../Serious-Engine-build --config Release
+cmake --install ../Serious-Engine-build --prefix ../Serious-Engine-install
+```
 
-`cmake --install` assembles the runtime tree in the prefix you choose: the executables, `EngineEX.dll`, `SeriousEngineCAPI.dll`, `qtwinmigrate.dll`, the crash reporter, and the Qt runtime DLLs and plugins (Qt deployment runs at install time). Build the Release configuration: the bundled Qt6 submodule only ships release libraries, so Debug does not link. To browse the code in Visual Studio, open the generated `..\Serious-Engine-C_build\SeriousEngineEX.sln` after the configure step.
+`cmake --install` assembles the runtime tree in the prefix you choose: the executables, `EngineEX.dll`, `SeriousEngineCAPI.dll`, `qtwinmigrate.dll`, the crash reporter, and the Qt runtime DLLs and plugins (Qt deployment runs at install time). Build the Release configuration: the bundled Qt6 submodule only ships release libraries, so Debug does not link.
 
-Optional features
------------------
+You can point the install directory right at your game's 1.07 `Bin` (i.e. for steam edition it will be something like `D:\Steam\steamapps\common\Serious Sam Classic The Second Encounter\Bin`).
 
-DirectX support is disabled by default. If you need DirectX support you'll have to download DirectX8 SDK (headers & libraries) ( http://files.seriouszone.com/download.php?fileid=759 or https://www.microsoft.com/en-us/download/details.aspx?id=6812 ) and then enable the SE1_D3D switch for all projects in the solution (Project properties -> Configuration properties -> C/C++ -> Preprocessor -> Preprocessor definitions -> Add "SE1_D3D" for both Debug and Release builds). You will also need to make sure the DirectX8 headers and libraries are located in the following folders (make the folder structure if it's not existing yet):
-* `/Tools.Win32/Libraries/DX8SDK/Include/..`
-* `/Tools.Win32/Libraries/DX8SDK/Lib/..`
+Do not forget to also copy the `SE1_10_AdditionalData.gro` to your game's root directory (the one which contains `Bin`).
 
-MP3 playback is disabled by default. If you need this feature, you will have to copy amp11lib.dll next to the executables in your install directory (the `cmake --install` prefix above). The amp11lib.dll is distributed with older versions of Serious Sam: The First Encounter.
+### License
 
-3D Exploration support is disabled in the open source version of Serious Engine 1 due to copyright issues. In case if you need to create new models you will have to either use editing tools from any of the original games, or write your own code for 3D object import/export.
+Serious Engine is licensed under the GNU GPL v2 (see LICENSE file). The original Serious Engine 1.10 sources this project derives from carry the same GNU GPL v2 license (see `Licenses/SeriousEngine_LICENSE`).
 
-IFeel support is disabled in the open source version of Serious Engine 1 due to copyright issues. In case if you need IFeel support you will have to copy IFC22.dll and ImmWrapper.dll from the original game next to the executables in your install directory.
+The tools bundle the following third-party libraries, each covered by its own license:
 
-Running
--------
-
-This version of the engine comes with a set of resources (`\SE1_10.GRO`) that allow you to freely use the engine without any additional resources required. However if you want to open or modify levels from Serious Sam Classic: The First Encounter or The Second Encounter (including most user-made levels), you will have to copy the game's resources (.GRO files) into the engine folder. You can buy the original games on Steam, as a part of a bundle with Serious Sam Revolution ( http://store.steampowered.com/app/227780 )
-
-Run the tools from the repository root (where `SE1_10_AdditionalData.gro` is), for example:
-
-    ..\Serious-Engine-C_install\SeriousEditorEX.exe
-
-The tools need `Engine.dll` (Serious Sam Classic 1.07) next to them at runtime; copy it from your game installation into the install directory (downloaded release archives ship the same layout under `Bin\`).
-
-Common problems
----------------
-
-Before starting the build process, make sure you have a "Temp" folder in your development directory. If it doesn't exist, create it.
-SeriousSkaStudio has some issues with MFC windows that can prevent the main window from being displayed properly.
-
-License
--------
-
-Serious Engine is licensed under the GNU GPL v2 (see LICENSE file).
-
-Some of the code included with the engine sources is not licensed under the GNU GPL v2:
-
-* zlib (located in `Sources/Engine/zlib`) by Jean-loup Gailly and Mark Adler
-* LightWave SDK (located in `Sources/LWSkaExporter/SDK`) by NewTek Inc.
-* libogg/libvorbis (located in `Sources/libogg` and `Sources/libvorbis`) by Xiph.Org Foundation
+* Qt 6 (located in `Sources/Qt6`) by The Qt Company Ltd. (license text in `Licenses/Qt_LICENSE`)
+* qtwinmigrate (located in `Sources/qtsolutions/qtwinmigrate`) by Digia Plc and the Qt Project — BSD license (Qt Solutions component, see `Licenses/qtwinmigrate_LICENSE`)
+* assimp, the Open Asset Import Library (located in `Sources/assimp`) by the assimp team — BSD-style license (see `Licenses/assimp_LICENSE`)
+* CrashRpt (located in `Sources/CrashRpt`) by The CrashRpt Project Authors — BSD-style license (see `Licenses/CrashRpt_LICENSE`), including its bundled third-party libraries (`zlib`, `minizip`, `libjpeg`, `libpng`, `tinyxml`, `libogg`, `libtheora`)
+* libogg by Xiph.Org Foundation — BSD-style license (see `Licenses/libogg_COPYING`)
+* Tango Icon Library — released to the Public Domain (see `Licenses/TangoIconLibrary`)
