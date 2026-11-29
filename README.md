@@ -144,6 +144,5 @@ The tools bundle the following third-party libraries, each covered by its own li
 * Qt 6 (located in `Sources/Qt6`) by The Qt Company Ltd. (license text in `Licenses/Qt_LICENSE`)
 * qtwinmigrate (located in `Sources/qtsolutions/qtwinmigrate`) by Digia Plc and the Qt Project — BSD license (Qt Solutions component, see `Licenses/qtwinmigrate_LICENSE`)
 * assimp, the Open Asset Import Library (located in `Sources/assimp`) by the assimp team — BSD-style license (see `Licenses/assimp_LICENSE`)
-* CrashRpt (located in `Sources/CrashRpt`) by The CrashRpt Project Authors — BSD-style license (see `Licenses/CrashRpt_LICENSE`), including its bundled third-party libraries (`zlib`, `minizip`, `libjpeg`, `libpng`, `tinyxml`, `libogg`, `libtheora`)
-* libogg by Xiph.Org Foundation — BSD-style license (see `Licenses/libogg_COPYING`)
+* CrashRpt (located in `Sources/CrashRpt`) by The CrashRpt Project Authors — BSD-style license (see `Licenses/CrashRpt_LICENSE`); CrashSender statically links the third-party libraries bundled with it (`zlib`, `minizip`, `libjpeg`, `libpng`, `tinyxml`, `libogg`, `libtheora` — their license texts live under `Sources/CrashRpt/thirdparty/`)
 * Tango Icon Library — released to the Public Domain (see `Licenses/TangoIconLibrary`)
