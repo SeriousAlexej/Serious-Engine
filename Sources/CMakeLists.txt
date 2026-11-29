@@ -38,7 +38,6 @@ add_subdirectory(SeriousEngineCppAPI)
 add_library(SeriousEngineCAPI STATIC IMPORTED)
 set_target_properties(SeriousEngineCAPI PROPERTIES
   IMPORTED_LOCATION "${CMAKE_CURRENT_LIST_DIR}/SeriousEngineCAPI/Release/SeriousEngineCAPI.lib")
-add_library(SeriousEngineCAPI::SeriousEngineCAPI ALIAS SeriousEngineCAPI)
 
 set(CRASHRPT_BUILD_EXTRAS OFF CACHE INTERNAL "")
 add_subdirectory(CrashRpt)

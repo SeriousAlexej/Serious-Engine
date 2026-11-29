@@ -244,7 +244,7 @@ target_link_options(SeriousEditorEX PRIVATE /DEBUG)
 
 target_link_libraries(SeriousEditorEX PRIVATE
   EngineEX
-  SeriousEngineCAPI::SeriousEngineCAPI
+  SeriousEngineCAPI
   qtwinmigrate
   Qt6::Core Qt6::Gui Qt6::Widgets
   htmlhelp)

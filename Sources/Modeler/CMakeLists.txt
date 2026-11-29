@@ -127,7 +127,7 @@ target_link_options(SeriousModelerEX PRIVATE /DEBUG)
 
 target_link_libraries(SeriousModelerEX PRIVATE
   EngineEX
-  SeriousEngineCAPI::SeriousEngineCAPI
+  SeriousEngineCAPI
   qtwinmigrate
   Qt6::Core Qt6::Gui Qt6::Widgets
   htmlhelp)

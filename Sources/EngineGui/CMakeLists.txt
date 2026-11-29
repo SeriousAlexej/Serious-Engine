@@ -60,7 +60,7 @@ target_compile_definitions(EngineEX PRIVATE
 target_link_options(EngineEX PRIVATE /DEBUG)
 
 target_link_libraries(EngineEX PRIVATE
-  SeriousEngineCAPI::SeriousEngineCAPI
+  SeriousEngineCAPI
   assimp::assimp
   zlibstatic
   qtwinmigrate
