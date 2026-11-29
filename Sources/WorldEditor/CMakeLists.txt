@@ -219,7 +219,6 @@ set(SRC
 
 add_executable(SeriousEditorEX WIN32 ${SRC})
 
-# MFC apps enter through WinMain; Qt's qtEntryPoint shim expects main and must not link.
 set_property(TARGET SeriousEditorEX PROPERTY qt_no_entrypoint TRUE)
 
 source_group(TREE "${CMAKE_CURRENT_SOURCE_DIR}" FILES ${SRC})
@@ -262,8 +261,6 @@ set_target_properties(SeriousEditorEX PROPERTIES
 
 install(TARGETS SeriousEditorEX RUNTIME DESTINATION .)
 
-# Qt deployment happens at install time, against the exe inside the prefix.
-# qtwinmigrate.dll needs no separate run: its Qt dependencies are a subset of this exe's.
 install(CODE "
   execute_process(
     COMMAND \"${WINDEPLOYQT_EXECUTABLE}\"
